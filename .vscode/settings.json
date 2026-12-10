@@ -1,5 +1,6 @@
 {
-    "latex-workshop.latex.autoClean.run": "onBuilt",
+    "latex-workshop.latex.recipe.default": "latexmk",
+    "latex-workshop.latex.autoClean.run": "never",
 
     "latex-workshop.latex.clean.fileTypes": [
     "*.aux",

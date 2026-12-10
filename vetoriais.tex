@@ -511,6 +511,119 @@ Algumas propriedades básicas de diferenciação estão no seguinte teorema
     Os demais itens ficam de exercício.
 \end{proof}
 
+\section{Exercícios}
+
+\begin{enumerate}[series=exs]
+    \item Determine o domínio das seguintes funções vetoriais.
+        \begin{enumerate}
+            \item $F(t)=(t^2,\sqrt{t-1},\sqrt{5-t})$
+            \item $F(t)=\ln t\,\vec{i}+\dfrac{t}{t-1}\vec{j}+e^{-t}\vec{k}$
+        \end{enumerate}
+    \item Desenhe a imagem (ou trajetória) de cada uma das funções vetoriais.
+        \begin{enumerate}
+            \item $F(t)=(1,t)$
+            \item $F(t)=(2t-1,t+2)$
+            \item $F(t)=t\,\vec{i}+t^3\vec{j}$
+            \item $F(t)=(\cos t,2\sin t)$
+            \item $F(t)=\sin t\,\vec{i}+\sin t\,\vec{j}$
+            \item $F(t)=(\sin t,\sin^2 t)$
+            \item $F(t)=(e^t\cos t,e^t\sin t),\ t\ge0$
+            \item $F(t)=(\sin t,t)$
+            \item $F(t)=\vec{i}+t\vec{j}+\vec{k}$
+            \item $F(t)=(t,\cos t,\sin t)$
+            \item $F(t)=(t^2+1)\vec{i}+t\vec{j}+3\vec{k}$
+            \item $F(t)=(\cos t,\sin t,3)$
+            \item $F(t)=(t,t,2),\ t\ge0$
+            \item $F(t)=(\sin t,\sin t,t),\ t\ge0$ 
+            \item $F(t)=t\vec{i}+t\vec{j}+\sin t\,\vec{k}$
+        \end{enumerate}
+    \item $^*$ Uma \textit{Concho-espiral} é uma curva $C$ que admite parametrização $x=ae^{ut}\cos t$, $y=ae^{ut}\sin t$, $z=be^{ut}$, com $a,b$ e $u$ constantes. Mostre que $C$ está no cone $a^2z^2=b^2(x^2+y^2)$ e trace $C$ para $a=b=4$ e $u=-1$.
+    \item Sejam $\vec{F}(t)=(t,\sin t,2)$ e $\vec{G}(t)=(3,t,t^2)$. Calcule
+        \begin{enumerate}
+            \item $\vec{F}(t)\cdot\vec{G}(t)$
+            \item $e^{-t}\vec{F}(t)$
+            \item $\vec{F}(t)-2\vec{G}(t)$
+            \item $\vec{F}(t)\wedge\vec{G}(t)$
+        \end{enumerate}
+    \item Calcule os seguintes limites.
+        \begin{enumerate}
+        \item $\displaystyle\lim_{t\to1}\vec{F}(t)$, onde $\vec{F}(t)=\left(\dfrac{\sqrt{t}-1}{t-1},t^2,\dfrac{t-1}{t}\right)$
+        \item $\displaystyle\lim_{t\to\infty}\vec{F}(t)$, onde $\vec{F}(t)=\left(e^{-t},\dfrac{t-1}{t+1},\tan^{-1}t\right)$
+        \item $\displaystyle\lim_{t\to2}\vec{F}(t)$, onde $\vec{F}(t)=\dfrac{t^3-8}{t^2-4}\vec{i}+\dfrac{\cos(\pi/t)}{t-2}\vec{j}+2t\vec{k}$
+        \end{enumerate}
+    \item Sejam $\vec{F}=(F_1,F_2,F_3)$ e $\vec{G}=(G_1,G_2,G_3)$ funções de uma variável real a valores em $\mathbb{R}^3$ e seja $f$ uma função de uma variável real a valores reais. Supondo que $\displaystyle\lim_{t\to t_0}\vec{F}(t)$, $\displaystyle\lim_{t\to t_0}\vec{G}(t)$ e $\displaystyle\lim_{t\to t_0}f(t)$ existem, mostre que
+        \begin{enumerate}
+            \item $\displaystyle\lim_{t\to t_0}[\vec{F}(t)+\vec{G}(t)]=\lim_{t\to t_0}\vec{F}(t)+\lim_{t\to t_0}\vec{G}(t)$
+            \item $\displaystyle\lim_{t\to t_0}k\vec{F}(t)=k\lim_{t\to t_0}\vec{F}(t)$, onde $k$ é uma constante.
+            \item $\displaystyle\lim_{t\to t_0}f(t)\vec{F}(t)=\lim_{t\to t_0}f(t)\lim_{t\to t_0}\vec{F}(t)$
+            \item $\displaystyle\lim_{t\to t_0}[\vec{F}(t)\cdot\vec{G}(t)]=\lim_{t\to t_0}\vec{F}(t)\cdot\lim_{t\to t_0}\vec{G}(t)$
+            \item $\displaystyle\lim_{t\to t_0}[\vec{F}(t)\wedge\vec{G}(t)]=\lim_{t\to t_0}\vec{F}(t)\wedge\lim_{t\to t_0}\vec{G}(t)$
+        \end{enumerate}
+    \end{enumerate}
+
+    \textbf{Observação:} As propriedades acima valem para qualquer função vetorial de uma variável real a valores em $\mathbb{R}^n$.
+
+    \begin{enumerate}[resume=exs]
+        \item Determine o conjunto dos pontos de continuidade das funções abaixo. Lembre de sempre justificar suas respostas!!
+            \begin{enumerate}
+                \item $\vec{F}(t)=t\vec{i}+\sqrt{t}\vec{j}+3\vec{k}$
+                \item $\vec{F}(t)=(\sqrt{t-1},\sqrt{t+1},e^t)$
+            \end{enumerate}
+        \item $^*$ Sejam $\vec{F},\vec{G}:D\to\mathbb{R}^n$ e $f:D\to\mathbb{R}^n$ contínuas em $t_0\in D$. Mostre que $\vec{F}+\vec{G}$, $f\vec{F}$, $\vec{F}\cdot\vec{G}$ e $\vec{F}\wedge\vec{G}$(no caso $n=3$) também são contínuas em $t_0$.
+        \item Determine o Domínio da função $\vec{F}$ e encontre $\dfrac{d\vec{F}}{dt}$ e $\dfrac{d^2\vec{F}}{dt^2}$
+            \begin{enumerate}
+                \item $\vec{F}(t)=\sqrt{t-1}\,\vec{i}+\sqrt{2-t}\,\vec{j}$
+                \item $\vec{F}(t)=\left(\frac1t,\sin 3t\right)$
+                \item $\vec{F}(t)=(3t^2,e^{-t},\ln(t^2+1))$
+                \item $\vec{F}(t)=\sin(5t)\vec{i}+\cos(4t)\vec{j}-e^{-2t}\vec{k}$
+            \end{enumerate}
+        \item Encontre a equação da reta tangente à trajetória da função dada, no ponto dado.
+            \begin{enumerate}
+                \item $F(t)=(\cos t,\sin t,t)$ e $F(\pi/3)$
+                \item $G(t)=(t^2,t)$ e $G(1)$
+                \item $F(t)=(1/t,1/t,t^2)$ e $F(2)$
+            \end{enumerate}
+        \item $^*$ Seja $F:I\to\mathbb{R}^n$, $I$ um intervalo, e suponha que $F'(t)=\vec{0}$ para todo $t\in I$. Mostre que existe uma constante $k=(k_1,k_2,\ldots,k_n)\in\mathbb{R}^n$ tal que $F(t)=k$ para todo $t\in I$.
+        \item Sejam $I$ um intervalo e $\vec{r}:I\to\mathbb{R}^3$ derivável até $2^a$ ordem. Suponha que $\vec{r}(t)$ seja a posição, no instante $t$, de um ponto $P$ que se move no espaço. Definimos a velocidade $\vec{v}(t)$ e a aceleração $\vec{a}(t)$ de $P$ em $t$ por $\vec{v}(t)=\frac{d\vec{r}}{dt}$ e $\vec{a}(t)=\frac{d\vec{v}}{dt}$. Encontre $\vec{v}(t)$ e $\vec{a}(t)$ nos seguintes casos.
+            \begin{enumerate}
+                \item $\vec{r}(t)=t\vec{i}+t^2\vec{j}+4\vec{k}$
+                \item $\vec{r}(t)=\vec{r_0}+\vec{v_0}t$, onde $\vec{r_0}$ e $\vec{v_0}$ são vetores fixos.
+            \end{enumerate}
+        \item $^*$ Um ponto se move no espaço de modo que $\|\vec{v}(t)\|=k$ para todo $t$, onde $K>0$ é uma constante. Mostre que $\vec{v}(t)\cdot\vec{a}(t)=0$ para todo $t$. Interprete.
+        \item $^*$ Encontre $r=\vec{r}(t)$ sabendo que $\frac{d\vec{r}}{dt}=t\vec{i}+2\vec{k}$ e $\vec{r}(0)=\vec{i}+\vec{j}$.
+        \item $^*$ \textit{(Regra da Cadeia)} Sejam $u:I\to\mathbb{R}$ e $\vec{F}:J\to\mathbb{R}^n$ funções diferenciáveis, onde $I$ e $J$ são intervalos de $\mathbb{R}$. Suponha que $u(t)\in J$, para todo $t\in I$. Mostre que a função $\vec{H}$ dada por $\vec{H}(t)=\vec{F}(u(t))$, $t\in I$ é diferenciável e que
+        \[\frac{d\vec{H}}{dt}=\frac{d\vec{F}}{dt}\frac{du}{dt},\]
+        onde $\frac{d\vec{F}}{dt}$ deve ser avaliado em $u(t)$.
+    \end{enumerate}
+
+    Para os próximos exercícios considere a seguinte definição.
+
+    \medskip
+    \textbf{Definição 1} Sejam $\vec{F}:[a,b]\to\mathbb{R}^n$ uma função vetorial, $P=\{a=t_0<t_1<t_2<\ldots<t_n=b\}$ uma partição do intervalo $[a,b]$. Se para cada $i=1,2,\ldots,n$, $c_i\in[t_{i-1},t_i]$, o vetor
+    \[\sum_{i=1}^{n}\vec{F}(c_i)\Delta t_i\]
+    se chama \textit{Soma de Riemann} de $\vec{F}$ relatica à partição $P$. Definimos a \textit{integral} de $\vec{F}$ em $[a,b]$ por
+    \[\int_a^b\vec{F}(t)dt=\lim_{\max\Delta t_i\to0}\sum_{i=1}^{n}\vec{F}(c_i)\Delta t_i,\]
+    desde que o limite exista.
+
+    \begin{enumerate}[resume=exs]
+        \item Seja $\vec{F}:[a,b]\to\mathbb{R}^3$ uma função vetorial. Se $\vec{F}=(F_1,F_2,F_3)$, mostre que $\vec{F}$ é integrável se, e somente se, cada componente de $\vec{F}$ é integrável. Além disso, se $\vec{F}$ é integrável em $[a,b]$, então
+        \[\int_a^b\vec{F}(t)dt=\left(\int_a^bF_1(t)dt,\int_a^bF_2(t)dt,\int_a^bF_3(t)dt\right).\]
+        \item Calcule seguintes integrais.
+            \begin{enumerate}
+            \item $\displaystyle\int_0^1(t\vec{i}+e^t\vec{j})dt$
+            \item $\displaystyle\int_{-1}^1\left(\sin3t\,\vec{i}+\frac{1}{1+t^2}\vec{j}+\vec{k}\right)dt$
+            \end{enumerate}
+        \item Sejam $\vec{F}(t)=t\vec{i}+\vec{j}+e^t\vec{k}$ e $\vec{G}(t)=\vec{i}+\vec{j}+\vec{k}$. Calcule
+            \begin{enumerate}
+            \item $\displaystyle\int_0^1(\vec{F}(t)\wedge\vec{G}(t))dt$
+            \item $\displaystyle\int_0^1(\vec{F}(t)\cdot\vec{G}(t))dt$
+            \end{enumerate}
+        \item Seja $\vec{F}(t)$ uma força, dependendo do tempo $t$, que atua sobre uma partícula entre os instantes $t_1$ e $t_2$. Se $\vec{F}$ é integrável em $[t_1,t_2]$, o vetor $\vec{I}=\int_{t_1}^{t_2}\vec{F}(t)dt$ se chama \textit{impulso} de $\vec{F}$ no intervalo de tempo $[t_1,t_2]$. Calcule o impulso de $\vec{F}(t)=t\vec{i}+\vec{j}+t^2\vec{k}$ em $[0,2]$.
+        \item Seja $\vec{F}(t)$ uma força resultante que atua no tempo $t$ sobre uma partícula de massa $m$ que se move no espaço. Mostre que o impulso de $\vec{F}$ em $[t_1,t_2]$ é igual à variação da quantidade de movimento, ié, $\int_{t_1}^{t_2}\vec{F}(t)dt=m\vec{v_2}-m\vec{v_1}$, onde $\vec{v_1}$ e $\vec{v_2}$ são a velocidade nos instantes $t_1$ e $t_2$, respectivamente.
+
+        \textbf{Sugestão}: Pela lei de Newton $\vec{F}(t)=m\vec{a}(t)$.
+    \end{enumerate}
+
 \chapter{Funções de várias variáveis reais a valores vetoriais}
 
 \begin{definition}\index{Função de várias variáveis reais a valores vetoriais}
@@ -915,3 +1028,98 @@ A razão para o nome ``divergente'' também está relacionado à mecânica dos f
 
     Este nome é devido á relação com a equação de Laplace \[\frac{\partial^2 f}{\partial x^2} + \frac{\partial^2 f}{\partial y^2} + \frac{\partial^2 f}{\partial z^2} = 0.\]
 \end{remark}
+
+\section{Exercícios}
+
+\begin{enumerate}
+    \item Esboce o campo vetorial de $\vec{F}$ desenhando um número suficiente de vetores.
+        \begin{enumerate}
+            \item $\vec{F}(x,y)=-x\vec{i}+y\vec{j}$
+            \item $\vec{F}(x,y)=2x\vec{i}+3y\vec{j}$ 
+            \item $\vec{F}(x,y)=(x^2+y^2)^{-1/2}(x\vec{i}+y\vec{j})$
+            \item $\vec{F}(x,y,z)=x\vec{i}+z\vec{k}$ 
+            \item $\vec{F}(x,y,z)=2\vec{k}$
+            \item $\vec{F}(x,y,z)=-x\vec{i}-y\vec{j}-z\vec{k}$
+        \end{enumerate}
+    \item Determine o campo do vetor gradiente de $f(x,y)=x^2-\dfrac{y^2}{2}$ e esboce seu desenho.
+    \item $^*$ Defina limite e continuidade para um campo vetorial.
+    \item Em cada caso encontre um campo vetorial conservatido $\vec{F}$ onde a função potencial $f$ de $\vec{F}$ é dada.
+        \begin{enumerate}
+            \item $f(x,y,z)=x^2-3y^2+4z^2$
+            \item $f(x,y,z)=\sin(x^2+y^2+z^2)$
+            \item $f(x,y,z)=y^2e^{-3x}$
+        \end{enumerate}
+    \item Determine se o campo vetorial é conservativo ou não. Se for conservativo, determine sua função potencial.
+        \begin{enumerate}
+            \item $\vec{F}(x,y,z)=yz\vec{i}+xz\vec{j}+xy\vec{k}$
+            \item $\vec{F}(x,y,z)=2xy\vec{i}+(x^2+2yz)\vec{j}+y^2\vec{k}$
+            \item $\vec{F}(x,y,z)=e^x\vec{i}+e^z\vec{j}+e^y\vec{k}$
+        \end{enumerate}
+    \item Determine o rotacional e a divergência do campo vetorial dado.
+        \begin{enumerate}
+            \item $\vec{F}(x,y,z)=(3x+y)\vec{i}+xy^2z\vec{j}+xz^2\vec{k}$
+            \item $\vec{F}(x,y,z)=xe^y\vec{i}+ye^z\vec{k}$
+            \item $\vec{F}(x,y,z)=x^3\ln z\,\vec{i}+xe^{-y}\vec{j}-(y^2+2z)\vec{k}$
+            \item $\vec{F}(x,y,z)=x^3\ln z\,\vec{i}+xe^{-y}\vec{j}-(y^2+2z)\vec{k}$
+        \end{enumerate}
+    \item $^*$ Existe um campo vetorial $\vec{G}$ em $\mathbb{R}^3$ tal que $\operatorname{rot}\vec{G}=xy^2\vec{i}+yz^2\vec{j}+zx^2\vec{k}$? Justifique sua resposta.
+    \item Seja $\vec{r}=x\vec{i}+y\vec{j}+z\vec{k}$ e seja $\vec{a}$ um vetor constante. Mostre que
+        \begin{enumerate}
+            \item $\nabla\cdot\vec{r}=3$
+            \item $\nabla\wedge\vec{r}=\vec{0}$
+            \item $\nabla\|\vec{r}\|=\dfrac{\vec{r}}{\|\vec{r}\|}$
+            \item $\operatorname{rot}(\vec{a}\wedge\vec{r})=2\vec{a}$
+            \item $\operatorname{div}(\vec{a}\wedge\vec{r})=0$
+        \end{enumerate}
+    \item Mostre que
+        \begin{enumerate}
+            \item o rotacional e a divergência de um campo vetorial quadrado inverso são $\vec{0}$ e $0$;
+            \item se $\vec{F}$ é um campo vetorial conservativo e tem derivadas parciais contínuas, então $\operatorname{rot}\vec{F}=\vec{0}$.
+        \end{enumerate}
+    \item Sejam $\vec{F}$ e $\vec{G}$ campos vetoriais e $f$ um campo escalar. Mostre as seguintes igualdades.
+        \begin{enumerate}
+            \item $\operatorname{div}(\vec{F}+\vec{G})=\operatorname{div}\vec{F}+\operatorname{div}\vec{G}$
+            \item $\operatorname{rot}(\vec{F}+\vec{G})=\operatorname{rot}\vec{F}+\operatorname{rot}\vec{G}$
+            \item $\operatorname{div}(f\vec{F})=f\operatorname{div}\vec{F}+\vec{F}\cdot\nabla f$
+            \item $\operatorname{rot}(f\vec{F})=f\operatorname{rot}\vec{F}+(\nabla f)\wedge\vec{F}$
+            \item $\operatorname{div}(\vec{F}\wedge\vec{G})=\vec{G}\cdot\operatorname{rot}\vec{F}-\vec{F}\cdot\operatorname{rot}\vec{G}$
+        \end{enumerate}
+    \item Seja $\vec{F}$ um campo vetorial e $f$ um campo escalar com derivadas parciais de segunda ordem contínuas e seja $\vec{a}$ um vetor constante. Mostre as seguintes igualdades.
+        \begin{enumerate}
+            \item $\operatorname{rot}(\nabla f)=\vec{0}$
+            \item $\operatorname{div}(\operatorname{rot}\vec{F})=0$
+            \item $\operatorname{rot}(\operatorname{grad}f+\operatorname{rot}\vec{F})=\operatorname{rot}\operatorname{rot}\vec{F}$
+            \item $\operatorname{rot}\vec{a}=\vec{0}$
+        \end{enumerate}
+    \item $^*$ Mostre que o campo vetorial $\vec{F}(x,y,z)=xz\vec{i}+xyz\vec{j}-y^2\vec{k}$ não pode ser escrito como o campo vetorial de outro campo vetorial.
+
+    \textbf{Sugestão:} use o item \textbf{(b)} do exercício anterior.
+    \item $^*$ Mostre que qualquer campo vetorial da forma $\vec{F}(x,y,z)=f(x)\vec{i}+g(y)\vec{j}+h(z)\vec{k}$, onde $f$, $g$ e $h$ são diferenciáveis, é irrotacional.
+    \item $^*$ Mostre que qualquer campo vetorial da forma $\vec{F}(x,y,z)=f(y,z)\vec{i}+g(x,z)\vec{j}+h(x,y)\vec{k}$ é incompressível.
+    \item Definimos o operador diferencial $\nabla^2=\nabla\cdot\nabla$ como $\nabla^2=\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}+\frac{\partial^2}{\partial z^2}$. Se $\nabla^2$ opera sobre $f(x,y,z)$, ele produz uma função escalar chamada \textbf{\textit{Laplaciano}} de $f$, dada por
+    \[\nabla^2f=\frac{\partial^2f}{\partial x^2}+\frac{\partial^2f}{\partial y^2}+\frac{\partial^2f}{\partial z^2}.\]
+    Se $f$ e $g$ são funções escalares e possuem derivadas parciais de $2^a$ ordem, mostre que
+        \begin{enumerate}
+            \item $\nabla\cdot(\nabla f)=\nabla^2f$
+            \item $\nabla^2f=f\nabla^2g+g\nabla^2f+2\nabla f\cdot\nabla g$
+        \end{enumerate}
+    \item Dizemos que uma função escalar $f$ é \textbf{\textit{harmônica}} se ela satisfaz a \textbf{\textit{equação de Laplace}} $\nabla^2f=0$. Mostre que a função $f(x,y,z)=(x^2+y^2+z^2)^{-1/2}$ é harmônica.
+    \item As \textbf{\textit{linhas de fluxo}} (ou \textbf{\textit{linhas de correnteza}}) de um campo vetorial são as trajetórias seguidas por uma partícula cujo campo velocidade é um campo vetorial dado. Assim os vetores do campo vetorial são tangentes a suas linhas de fluxo.
+        \begin{enumerate}
+            \item Esboce o campo vetorial $\vec{F}(x,y)=x\vec{i}-y\vec{j}$ para desenhar algumas linhas de fluxo. Desse esboço é possível descobrir qual é a equação das linhas de fluxo?
+            \item $^*$ Se as equações paramétricas de uma linha de fluxo são $x=x(t)$, $y=y(t)$, explique por que essas funções satisfazem a equação diferencial $\frac{dx}{dt}=x$ e $\frac{dy}{dt}=-y$. Em seguida resolva as equações diferenciais para determinar uma equação para as linhas de fluxo que passe pelo ponto $(1,1)$.
+        \end{enumerate}
+    \item $^*$ \textit{(Uma conexão entre vetor rotacional e rotações)} Seja $B$ um corpo rígido girando em torno do eixo $z$. A rotação pode ser descrita pelo vetor $\vec{w}=\omega\vec{k}$, onde $\omega$ é a rapidez angular de $B$, ou seja, a rapidez tangencial de qualquer ponto $P=(x,y,z)$ em $B$ dividido pela distância $d$ do eixo de rotação. Seja $\vec{r}=(x,y,z)$ o vetor posição de $P$.
+        \begin{enumerate}
+            \item Se $\theta$ é o ângulo entre $P$ e o eixo $z$, mostre que o campo velocidade de $B$ é dado por $\vec{v}=\vec{w}\wedge\vec{r}$.
+            \item Mostre que $\vec{v}=-\omega y\vec{i}+\omega x\vec{j}$
+            \item Mostre que $\operatorname{rot}\vec{v}=2\vec{w}$
+        \end{enumerate}
+    \item $^*$ \textit{(Curiosidade!!)} As equações de \textbf{\textit{Maxwell}} relacionam o campo elétrico $\vec{E}$ e o campo magnético $\vec{H}$ quando eles variam com o tempo numa região que não contenha nem carga, nem corrente da seguinte forma: $\operatorname{div}\vec{E}=0$, $\operatorname{div}\vec{H}=0$, $\operatorname{rot}\vec{E}=\frac{-1}{c}\frac{\partial\vec{F}}{\partial t}$ e $\operatorname{rot}\vec{H}=\frac1c\frac{\partial\vec{E}}{\partial t}$, onde $c$ é a rapidez da luz. Use essas equações para mostrar as seguintes igualdades.
+        \begin{enumerate}
+            \item $\nabla\wedge(\nabla\wedge\vec{E})=\dfrac{-1}{c^2}\dfrac{\partial^2\vec{E}}{\partial t^2}$
+            \item $\nabla\wedge(\nabla\wedge\vec{H})=\dfrac{-1}{c^2}\dfrac{\partial^2\vec{H}}{\partial t^2}$
+            \item $\nabla^2\vec{E}=\dfrac{1}{c^2}\dfrac{\partial^2\vec{E}}{\partial t^2}$
+            \item $\nabla^2\vec{H}=\dfrac{1}{c^2}\dfrac{\partial^2\vec{H}}{\partial t^2}$
+        \end{enumerate}
+\end{enumerate}

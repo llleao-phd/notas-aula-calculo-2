@@ -539,7 +539,7 @@ A seguir apresentaremos algumas propriedades para integrais duplas que correspon
 
 \begin{example}
     Seja \(f(x,y)\) uma função contínua numa região retâgular \(\mathcal{R}\) como abaixo
-        \begin{figure}[htbp]
+        \begin{center}
             \centering
             \begin{tikzpicture}[x=0.65pt,y=0.65pt,yscale=-1,xscale=1]
                 %Straight Lines [id:da8996153670884857] 
@@ -574,9 +574,9 @@ A seguir apresentaremos algumas propriedades para integrais duplas que correspon
                 % Text Node
                 \draw (138,39.4) node [anchor=north west][inner sep=0.75pt]    {$\textcolor[rgb]{0.29,0.56,0.89}{d}$};
             \end{tikzpicture}
-            \caption{Região retangular \(\mathcal{R}\) no plano \(xy\)}
+            \captionof{figure}{Região retangular \(\mathcal{R}\) no plano \(xy\)}
             \label{fig:RegiaoRetangular}
-        \end{figure}
+        \end{center}
     
     Podemos mostrar (em Cálculo Avançado) que
         \begin{equation}\label{eqn.IntegralDuplaNumRetangulo}
@@ -887,10 +887,96 @@ A seguir apresentaremos um resultado que generaliza o Teorema de Fubini \ref{thm
     Agora, a integral \[\int_0^4 \int_{\sqrt{y}}^{2} y\cos(x^5) dxdy\] não parece ser fácil de ser calculada. No entanto, observando \(\mathcal{R}\) com \(\mathcal{R}_x\) temos \[\mathcal{R} = \mathcal{R}_x = \{(x,y)\in\R^2 : 0\leq x\leq 2 \text{ e } 0\leq y\leq x^2 \}\] e \[\int_0^4 \int_{\sqrt{y}}^2 y\cos(x^5) dxdy = \int_0^2 \int_0^{x^2} y \cos(x^5) dy dx = \int_0^2 cos(x^5)\cdot \frac{x^4}{2} dx\]
 \end{example}
 
+\section{Exercícios}
 
-
-% \section{Integrais duplas em coordenadas polares}
-
+\begin{enumerate}
+    \item Calcule cada integral iterada.
+        \begin{enumerate}
+            \item $\displaystyle\int_1^2\!\int_{-1}^2(12xy^2-8x^3)d yd x$
+            \item $\displaystyle\int_0^3\!\int_{-2}^{-1}(4xy^3+y)d xd y$
+            \item $\displaystyle\int_{-1}^1\!\int_{x^3}^{x+1}(3x+2y)d yd x$
+            \item $\displaystyle\int_0^2\!\int_{y^2}^{2y}(4x-y)d xd y$
+        \end{enumerate}
+    \item Esboce a região $\mathcal{R}=\{(x,y):1\le y\le3;\ \pi/6\le x\le y^2\}$ e calcule a integral $\displaystyle\iint_R 2y\cos xd A$.
+    \item Em cada item seja $\mathcal{R}$ a região limitada pelos gráficos das equações dadas. Seja $f$ é uma função contínua qualquer em $\mathcal{R}$. Esboce as regiões e expresse a integral dupla $\displaystyle\iint_R f(x,y)d A$ em termos de integrais iteradas olhando, $\mathcal{R}$ como uma região $\mathcal{R}_x$ (ou união de regiões $\mathcal{R}_x$). Em seguida faça o mesmo olhando $\mathcal{R}$ como uma região $R_y$ (ou como união de regiões $\mathcal{R}_y$).
+        \begin{enumerate}
+            \item $y=\sqrt{x}$, \; $x=4$, \; $y=0$;
+            \item $y=x^3$, \; $x=2$, \; $y=0$;
+            \item $y=\sqrt{x}$, \; $y=x^3$;
+            \item $8y=x^3$, \; $y-x=4$, \; $4x+y=9$;
+            \item $x=2\sqrt{y}$, \; $\sqrt3\,x=\sqrt{y}$, \; $y=2x+5$;
+            \item $x+2y=5$, \; $x-y=2$, \; $2x+y=-2$.
+        \end{enumerate}
+    \item Calcule as integrais.
+        \begin{enumerate}
+        \item $\displaystyle\iint_R(x-y)d A$, onde $\mathcal{R}$ é a região triangular de vértices $(2,9)$, $(2,1)$, $(-2,1)$;
+        \item $\displaystyle\iint_R x^3\cos(xy)d A$, onde $\mathcal{R}$ é a região limitada pelos gráficos de $y=x^2$, $y=0$ e $x=2$.
+        \end{enumerate}
+    \item Esboce a região de integração para cada integral iterada.
+        \begin{enumerate}
+            \item $\displaystyle\int_{-1}^2\!\int_{-\sqrt{4-x^2}}^{4-x^2}f(x,y)d yd x$
+            \item $\displaystyle\int_{-2}^{-1}\!\int_{3y}^{2y}f(x,y)d xd y$
+        \end{enumerate}
+    \item Em cada caso, inverta a ordem de integração e calcule a integral resultante
+        \begin{enumerate}
+            \item $\displaystyle\int_0^1\!\int_{2x}^2 e^{(y^2)}d yd x$ \qquad \item $\displaystyle\int_0^9\!\int_{\sqrt{y}}^3\sin x^3d xd y$
+            \item $\displaystyle\int_0^8\!\int_{\sqrt[3]{y}}^2\frac{y}{\sqrt{16+x^7}}d xd y$
+        \end{enumerate}
+    \item Esboce a região limitada pelos gráficos das equações e encontre sua área.
+        \begin{enumerate}
+            \item $y=1/x^2$, \; $y=-x^2$, \; $x=1$, \; $x=2$;
+            \item $y=\sqrt{x}$, \; $y=-x$, \; $x=1$, \; $x=4$;
+            \item $x=y^2$, \; $y-x=2$, \; $y=-2$, \; $y=3$;
+            \item $2y=16-x^2$, \; $x+2y=4$;
+            \item $x=y^3$, \; $x+y=2$, \; $y=0$;
+            \item $y=e^x$, \; $y=\sin x$, \; $x=-\pi$, \; $x=\pi$.
+        \end{enumerate}
+    \item Esboce o sólido no primeiro octante limitado pelos gráficos das equações e ache seu volume.
+        \begin{enumerate}
+            \item $x^2+z^2=9$, \; $y=2x$, \; $y=0$, \; $z=0$;
+            \item $z=4-x^2$, \; $x+y=2$, \; $x=0$, \; $y=0$, \; $z=0$;
+            \item $x^2+y^2=9$, \; $y^2+z^2=9$, \; $x=0$, \; $y=0$, \; $z=0$;
+        \end{enumerate}
+    \item Encontre o volume do sólido limitado pelos gráficos das equações.
+        \begin{enumerate}
+            \item $z=x^2+4$, \; $y=4-x^2$, \; $x+y=2$, \; $z=0$;
+            \item $y=x^3$, \; $y=x^4$, \; $z-x-y=4$, \; $z=0$;
+        \end{enumerate}
+    \item Encontre a área da região $R$ limitada por um laço de lemniscata $r^2=a^2\sin(2\theta)$, $a>0$.
+    \item Use coordenadas polares para encontrar o volume do sólido limitado pelo paraboloide $z=4-x^2-y^2$ e o plano-$xy$.
+    \item Use uma integral dupla para achar a área da região da forma indicada.
+        \begin{enumerate}
+            \item Um laço de $r=4\sin(3\theta)$.
+            \item Um laço de $r=2\cos(4\theta)$.
+            \item Interior a $r=2-2\cos\theta$ e exterior a $r=3$.
+            \item Limitada por $r=3+2\sin\theta$
+        \end{enumerate}
+    \item Usando coordenadas polares calcule as integrais.
+        \begin{enumerate}
+            \item $\displaystyle\iint_R(x^2+y^2)^{3/2}d A$, $R$ limitada pelo círculo $x^2+y^2=4$.
+            \item $\displaystyle\iint_R\frac{x^2}{x^2+y^2}d A$, $R$ limitada por $x^2+y^2=a^2$ e $x^2+y^2=b^2$, $0<a<b$.
+            \item $\displaystyle\iint_R\sqrt{x^2+y^2}d A$, $R$ limitada pelo triângulo de vértices $(0,0)$, $(3,0)$ e $(3,3)$.
+            \item $\displaystyle\iint_R\sqrt{x^2+y^2}d A$, $R$ limitada pelo círculo $y=\sqrt{2x-x^2}$ e por $y=x$.
+            \item $\displaystyle\int_{-a}^{a}\!\int_0^{\sqrt{a^2-x^2}}e^{-(x^2+y^2)}d yd x$.
+            \item $\displaystyle\int_0^2\!\int_0^{\sqrt{4-y^2}}\cos(x^2+y^2)d xd y$.
+        \end{enumerate}
+    \item Usando coordenadas polares encontre o volume do sólido que tem a forma de $Q$.
+        \begin{enumerate}
+            \item $Q$ é a região interior à esfera $x^2+y^2+z^2=25$.
+            \item $Q$ é o cortado do elipsóide $4x^2+4y^2+z^2=16$ pelo cilindro $x^2+y^2=1$.
+            \item $Q$ é a região limitada pelo paraboloide $z=9-x^2-y^2$ e pelo plano $z=5$.
+        \end{enumerate}
+    \item $^*$ Seja $\mathcal{R}_a$ a região limitada pelo círculo $x^2+y^2=a^2$. Definindo
+    \[\int_{-\infty}^{\infty}\!\int_{-\infty}^{\infty}e^{-(x^2+y^2)}d xd y=\lim_{a\to\infty}\iint_{\mathcal{R}_a}e^{-(x^2+y^2)}d A,\]
+    calcule a integral dupla imprópria.
+    \item \textbf{(Área de uma Superfície)} Seja $f(x,y)$ uma função tal que $f(x,y)\ge0$ em toda uma região $\mathcal{R}$ do plano-$xy$ e tal que $f$ tenha derivadas parciais contínuas em $\mathcal{R}$. Denotemos por $S$ a porção do gráfico de $f$ cuja projeção no plano-$xy$ é $\mathcal{R}$. Pode-se mostrar que a integral para a área desta superfície é
+    \[A=\iint_R\sqrt{[f_x(x,y)]^2+[f_y(x,y)]^2+1}d A.\]
+    Esta fórmula vale também se $f(x,y)\le0$ em $\mathcal{R}$. (Veja Swokowski VII pg 494 para mais detalhes.)
+        \begin{enumerate}
+            \item Seja $\mathcal{R}$ a região triangular no plano-$xy$ de vértices $(0,0,0)$, $(0,1,0)$ e $(1,1,0)$. Ache a área da superfície da porção do gráfico de $z=3x+y^2$ que está acima de $\mathcal{R}$.
+            \item Ache a área da superfície do paraboloide $z=4-x^2-y^2$ para $z\ge0$.
+        \end{enumerate}
+\end{enumerate}
 
 \section{Integrais triplas}
 
@@ -1554,7 +1640,176 @@ Nestas condições obtemos o seguinte resultado.
                 & = \frac{1}{2} \int_1^2 v(e - e^{-1}) dv \\
                 & = \frac{1}{2} (e - e^{-1}) \frac{v^2}{2}\bigg|_1^2 = \frac{3}{4}(e - e^{-1}).
         \end{align*}
-
-
 \end{example}
 
+\section{Exercícios}
+
+    \begin{enumerate}[series=exs]
+        \item Encontre o volume do sólido limitado pelo cilindro $y=x^2$ e pelos planos $y+z=4$ e $z=0$.
+        \item Considere o sólido do Exercício 1 e estabeleça uma integral tripla para o volume deste sólido com a primeira integração em relação a $x$.
+        \item Calcule cada integral iterada.
+            \begin{enumerate}
+            \item $\displaystyle\int_0^3\!\int_{-1}^0\!\int_1^2(x+2y+4z)d xd yd z$
+            \item $\displaystyle\int_0^1\!\int_{-1}^{-2}\!\int_1^3(6x^2z+5xy^2)d zd xd y$
+            \item $\displaystyle\int_0^1\!\int_{x+1}^{2x}\!\int_z^{x+z}xd yd zd x$
+            \item $\displaystyle\int_1^2\!\int_0^{z^2}\!\int_{x+z}^{x-z}zd yd xd z$
+            \end{enumerate}
+        \item Em cada item esboce a região limitada pelos gráficos das equações e use uma integral tripla para achar seu volume.
+            \begin{enumerate}
+                \item $z+x^2=4$, \; $y+z=4$, \; $y=0$, \; $z=0$ ;
+                \item $x^2+z^2=4$, \; $y^2+z^2=4$;
+                \item $y=2-z^2$, \; $y=z^2$, \; $x+z=4$, \; $x=0$;
+                \item $y^2+z^2=1$, \; $x+y+z=2$, \; $x=0$;
+                \item $z=9-x^2$, \; $z=0$, \; $y=-1$, \; $y=2$;
+            \end{enumerate}
+        \item Cada integral iterada representa o volume de uma região $Q$ em um sistema coordenado $xyz$. Descreva $Q$.
+            \begin{enumerate}
+                \item $\displaystyle\int_0^1\!\int_{\sqrt{1-z}}^{\sqrt{4-z}}\!\int_2^3d xd yd z$
+                \item $\displaystyle\int_0^2\!\int_{x^2}^{2x}\!\int_0^{x+y}d zd yd x$
+            \end{enumerate}
+        \item Descreva o gráfico da equação em 3 dimensões.
+            \begin{enumerate}
+                \item (1) $r=4$, (2) $\theta=-\pi/2$, (3) $z=1$
+                \item $z=4r^2$
+                \item $r=-3\sec\theta$
+                \item[\textbf{(d)}] $r=6\sin\theta$
+                \item[\textbf{(d)}] (1) $\rho=3$, (2) $\phi=\pi/6$, (3) $\theta=\pi/3$ 
+                \item[\textbf{(e)}] $\rho=4\cos\phi$
+                \item[\textbf{(f)}] $\rho\cos\phi=3$ 
+                \item[\textbf{(g)}] $\rho=6\sin\phi\cos\theta$
+            \end{enumerate}
+        \item Transforme as coordenadas esféricas $(4,\pi/6,\pi/2)$ e $(1,3\pi/4,2\pi/3)$ em coordenadas retangulares e coordenadas cilíndricas.
+        \item Transforme as coordenadas retangulares $(1,1,-2\sqrt2)$ e $(1,\sqrt3,0)$ em coordenadas esféricas e coordenadas cilíndricas.
+        \item Transforme a equação para coordenadas cilíndricas e para coordenadas esféricas.
+            \begin{enumerate}
+                \item $x^2+y^2+z^2=4$
+                \item $3x+y-4z=12$
+                \item $y=x$
+                \item $x^2=4-y^2$
+            \end{enumerate}
+    \end{enumerate}
+
+
+    \textbf{Observação 1 (Determinação de Massa de um Sólido)} Se um sólido tem massa $m$ e volume $V$ e se a massa é distribuida uniformemente por todo o sólido, dizemos que o sólido é \textbf{homogêneo}. A \textbf{densidade de massa} $\delta$ se define como $\delta=m/V$. Assim, $\delta$ é massa por unidade de volume.
+
+    \hspace{1.5em}Consideremos agora um sólido \textbf{não-homogêneo} em que a densidade de massa não é a mesma em todo ele. Por exemplo, um objeto pode consistir em metais diferentes, tais como cobre, ferro e ouro, formando um todo único. Introduzindo um sistema de coordenadas-xyz, consideremos um sólido $Q$ em $\mathbb{R}^3$. Para definir a densidade de massa $\delta(x,y,z)$ em um ponto $P=(x,y,z)$, consideremos uma sub-região $Q_k$ em forma de cubo que contenha $P$ e tenha volume $\Delta V_k$ e massa $\Delta m_k$. Se a maior diagonal $||\Delta V_k||$ do cubo é pequena, é de se esperar que $\Delta m_k/\Delta V_k$ seja uma aproximação de $\delta(x,y,z)$. Isto motiva a seguinte definição.
+    \[\delta(x,y,z):=\lim_{||\Delta V_k||\to0}\frac{\Delta m_k}{\Delta V_k}.\]
+    Se o limite existe e $||\Delta V_k||\to0$, então $\Delta m_k\simeq\delta(x,y,z)\Delta V_k$. Em alguns casos podemos conhecer a massa $\delta(x,y,z)$ e querer achar a massa. Se $\delta$ é contínua e $Q$ é uma região conveniente , então consideramos uma partição interior $Q_k$ de $Q$, escolhemos um ponto $(x_k,y_k,z_k)$ em cada $Q_k$ e formamos a Soma de Riemann $\sum_k\delta(x_k,y_k,z_k)\Delta V_k$. Podemos definir a $m$ de $Q$ como o limite dessas somas. Logo definimos a \textbf{massa de um sólido} por
+    \[m=\iiint_Q\delta(x,y,z)d V.\]
+
+    \textbf{Observação 2 (Determinação de Massa de uma Lâmina)} A mesma discussão da Observação acima vale para uma lâmina com a forma de uma região $R$ do plano-$xy$. Consideremos uma sub-região retangular $R_k$ que contenha o ponto $P=(x,y)$ e que tenha área $\Delta A_k$. Neste caso a \textbf{densidade de massa por área} em $P$ é dada por
+    \[\delta(x,y):=\lim_{||\Delta A_k||\to0}\frac{\Delta m_k}{\Delta A_k},\]
+    e a \textbf{massa de uma lâmina} é dada por
+    \[m=\iint_R\delta(x,y)d A.\]
+
+    \begin{enumerate}[resume=exs]
+    \item Uma lâmina com densidade $\delta(x,y)=y^2$ tem a forma da região $\{y=e^{-x};\ x=0;\ x=1;\ y=0\}$. Estabeleça uma integral dupla iterada para encontrar a massa da lâmina.
+    \item Um sólido com densidade $\delta(x,y)=x^2+y^2$ tem a forma da região $\{x+2y+z=4;\ x=0;\ y=0;\ z=0\}$. Estabeleça uma integral tripla iterada para encontrar a massa do sólido.
+    \item Uma lâmina tem a forma de um triângulo retângulo isósceles com lados iguais de comprimento $a$. Ache a massa, se a densidade de massa por área em um ponto $P=(x,y)$ é diretamente proporcional ao quadrado da distância de $P$ ao vértice oposto à hipotenusa.
+    \item Um sólido tem a forma de um cilindro circular reto com raio da base $a$ e altura $h$. Ache a massa se a densidade em um ponto $P=(x,y,z)$ é diretamente proporcional à distância de uma das bases a $P$.
+    \end{enumerate}
+
+    \textbf{Observação 3 (Momentos e Centros de Massa)} Podemos usar integrais duplas para encontrar os momentos e o centro de massa de uma lâmina não homogênea $L$ que tenha a forma de uma região $R$ do plano-$xy$. A partir de uma partição interior de $R$ podemos estabelecer a seguinte definição.
+
+    \medskip
+    \textbf{Definição 1} \textit{Seja $L$ uma lâmina com a forma de uma região $R$ do plano-xy. Se a densidade de massa por área em $(x,y)$ é $\delta(x,y)$ e se $\delta$ é contínua em $R$, então os \textbf{momentos} $M_x$ e $M_y$ e o \textbf{centro de massa} $(\bar{x},\bar{y})$ são dados por}
+        \begin{enumerate}[label=\textbf{(\alph*)}]
+            \item $M_x=\displaystyle\iint_R y\delta(x,y)d A$, $M_y=\displaystyle\iint_R x\delta(x,y)d A$.
+            \item $\bar{x}=\dfrac{M_y}{m}$, $\bar{y}=\dfrac{M_x}{m}$.
+        \end{enumerate}
+    \hspace{1.5em}Note que se $L$ é homogênea, então a densidade $\delta(x,y)$ é constante e pode ser cancelada na Definição 2($b$). Assim, o centro de massa de uma lâmina homogênea depende apenas de sua forma. $(\bar{x},\bar{y})$ é o centróide da região $R$.
+
+    \begin{enumerate}[resume=exs]
+        \item Uma lâmina tem a forma de um triângulo retângulo isósceles com lados iguais de comprimento $a$. A densidade de massa por área no ponto $P=(x,y)$ é diretamente proporcional ao quadrado da distância de $P$ ao vértice oposto à hipotenusa. Ache o centro de massa.
+    \end{enumerate}
+
+    \textbf{Observação 4 (Momentos de Inércia de uma Lâmina)} Os momentos $M_x$ e $M_y$ na Definição 2 também são chamados \textit{primeiros momentos} de $L$ com relação aos eixos coordenados. Tomando os quadrados das distâncias dos eixos coordenados, obtemos os \textit{segundos momentos}.
+
+    \medskip
+    \textbf{Definição 2} \textit{Seja $L$ uma lâmina com a forma de uma região $R$ do plano-xy. Se a densidade de massa por área em $(x,y)$ é $\delta(x,y)$ e se $\delta$ é contínua em $R$, então os segundos momentos ou \textbf{momentos de Inércia} $I_x$ e $I_y$ e o \textbf{momento de inércia com relação à origem} $I_0$ são dados por}
+    \begin{enumerate}[label=\textbf{(\alph*)}]
+    \item $I_x=\displaystyle\iint_R y^2\delta(x,y)d A$, $I_y=\displaystyle\iint_R x^2\delta(x,y)d A$.
+    \item $I_0=\displaystyle\iint_R(x^2+y^2)\delta(x,y)d A=I_x+I_y$.
+    \end{enumerate}
+
+    \begin{enumerate}[resume=exs]
+        \item Uma lâmina tem a forma semi-circular $\{x^2+y^2=a^2;\ y\ge0\}$. A densidade de massa por área é diretamente proporcional à distância do eixo-$x$. Ache o momento de inércia em relação ao eixo-$x$.
+    \end{enumerate}
+
+    \textbf{Observação 5 (Momentos e Centros de Massa em três dimensões)} Suponhamos agora um sólido com a forma de uma região tridimensional $Q$. Suponhamos que a densidade de massa em $P=(x,y,z)$ seja $\delta(x,y,z)$ e que $\delta$ seja contínua em $Q$. Usando uma partição interior de $Q$ podemos estabelecer a seguinte definição
+
+    \medskip
+    \textbf{Definição 3} \textit{Os \textbf{momentos} do sólido $Q$ $M_{xy}$, $M_{xz}$ e $M_{yz}$ em relação aos planos $xy$, $xz$ e $yz$, respectivamente e o \textbf{centro de massa} $(\bar{x},\bar{y},\bar{z})$ são dados por}
+        \begin{enumerate}[label=\textbf{(\alph*)}]
+            \item $M_{xy}=\iiint_Q z\delta(x,y,z)d V$,
+            \item $M_{xz}=\iiint_Q y\delta(x,y,z)d V$,\item $M_{yz}=\iiint_Q x\delta(x,y,z)d V$.
+            \item $\bar{x}=\dfrac{M_{yz}}{m}$, $\bar{y}=\dfrac{M_{xz}}{m}$, $\bar{z}=\dfrac{M_{xy}}{m}$.
+        \end{enumerate}
+    \hspace{1.5em}Note que se o sólido é homogêneo, então a densidade $\delta(x,y,z)$ é constante e pode ser cancelada na Definição 3($b$). Assim, o centro de massa de um sólido homogêneo depende apenas de sua forma $Q$. Como para 2 dimensões o ponto $(\bar{x},\bar{y},\bar{z})$ correspondente para sólidos geométricos é chamado \textbf{centróide} do sólido $Q$.
+
+    \medskip
+    \textbf{Observação 6 (Momentos de Inércia de Sólidos)} Se uma partícula de massa $m$ está no ponto $(x,y,z)$, então sua distância ao eixo-$z$ é $(x^2+y^2)^{1/2}$ e seu \textbf{momento de inércia $I_z$ em relação ao eixo $x$} define-se como $(x^2+y^2)m$. Da mesma forma os \textbf{momentos de inércia} $I_x$ e $I_y$ \textbf{em relação aos eixos} $x$ e $y$ são $(y^2+z^2)m$ e $(x^2+z^2)m$, respectivamente. Para um sólido $Q$ empregamos limites e somas de maneira usual para obter a seguinte definição.
+
+    \medskip
+    \textbf{Definição 4} \textit{Seja $Q$ um sólido tridimensional. \textbf{Os momentos de inércia $I_x$, $I_y$ e $I_z$ em relação aos eixos $x$, $y$ e $z$} são dados respectivamente por}
+        \begin{enumerate}[label=\textbf{(\alph*)}]
+            \item $I_x=\displaystyle\iiint_Q(y^2+z^2)\delta(x,y,z)d V$
+            \item $I_y=\displaystyle\iiint_Q(x^2+z^2)\delta(x,y,z)d V$
+            \item $I_z=\displaystyle\iiint_Q(x^2+y^2)\delta(x,y,z)d V$
+        \end{enumerate}
+
+    \begin{enumerate}[resume=exs]
+        \item Um sólido tem a forma da região do primeiro octante limitada pelo paraboloide $z=4-9x^2-y^2$ e os planos $y=4x$, $z=0$ e $y=0$. A densidade em $P=(x,y,z)$ é proporcional à distância da origem a $P$. Estabeleça integrais iteradas para calcular $\bar{x}$.
+        \item Um sólido tem a forma de um cilindro circular reto com raio da base $a$ e altura $h$. A densidade em um ponto $P=(x,y,z)$ é diretamente proporcional à distância de uma das bases a $P$. Ache o centro de massa do sólido. Em seguida, ache o momento de inércia, em relação ao eixo de simetria deste sólido.
+    \end{enumerate}
+
+    \textbf{Observação 7} Para um estudo mais detalhado sobre Momentos e Centros de Massa veja, por exemplo, Swokowski pgs: 512-522.
+
+    \begin{enumerate}[resume=exs]
+    \item Um sólido é limitado pelo cone $z=\sqrt{x^2+y^2}$ e pelo plano $z=2$. A densidade em $P=(x,y,z)$ é proporcional ao quadrado da distância da origem a $P$. Use coordenadas cilíndricas para encontrar sua massa.
+    \item Use coordenadas cilíndricas para encontrar o centróide de um sólido hemisférico $Q$ de raio $a$.
+    \item Um sólido é limitado pelo paraboloide $z=x^2+y^2$, pelo cilindro $x^2+y^2=4$ e pelo plano-$xy$. Use coordenadas cilíndricas para encontrar seu volume e seu centróide.
+    \item Um cilindro circular reto homogêneo de densidade $\delta$ tem altura $h$ e raio de base $a$. Encontre seu momento de inércia, em relação ao eixo do cilindro e em relação a um diâmetro da base.
+    \item Um sólido é limitado pelo cone $z=\sqrt{x^2+y^2}$ e pelo plano $z=2$. A densidade em $P=(x,y,z)$ é proporcional ao quadrado da distância da origem a $P$. Use coordenadas esféricas para encontrar sua massa.
+    \item Encontre o volume e o centróide da região $Q$ limitada acima pela esfera $\rho=a$ e abaixo pelo cone $\phi=c$, com $0<c<\pi/2$.
+    \item Use coordenadas esféricas para encontrar a massa e o centro de massa de um sólido hemisférico $Q$ de raio $a$ se a densidade em um ponto $P$ é diretamente proporcional à distância do centro da base a $P$. Em seguida encontre o momento de inércia em relação ao eixo de simetria.
+    \item Seja $T(x,y)=(u,v)$ a transformação do plano-$xy$ para o plano-$uv$ definida pelas fórmulas dadas. Em cada item, descreva as curvas-$u$ e as curvas-$v$ e em seguida estabeleça fórmulas $x=F(u,v)$, $y=G(u,v)$ que definam $T^{-1}$.
+        \begin{enumerate}
+            \item $u=3x$, $v=5y$
+            \item $u=x-y$, $v=2x+3y$
+        \end{enumerate}
+    \item Seja $T(x,y)=(u,v)$ a transformação do plano-$xy$ para o plano-$uv$ definida pelas fórmulas dadas (Veja o Exercício anterior). Em cada item, encontre a curva do plano-$uv$ que corresponde à curva do plano-$xy$ especificada.
+        \begin{enumerate}
+        \item $u=3x$, $v=5y$
+            \begin{enumerate}
+                \item o retângulo de vértices $(0,0)$, $(0,1)$, $(2,1)$, $(2,0)$;
+                \item o círculo $x^2+y^2=1$
+            \end{enumerate}
+        \item $u=x-y$, $v=2x+3y$
+            \begin{enumerate}
+                \item o triângulo de vértices $(0,0)$, $(0,1)$, $(2,0)$;
+                \item a reta $x+2y=1$
+            \end{enumerate}
+        \end{enumerate}
+    \item Em cada caso, expresse a integral como uma integral dupla iterada sobre uma região $S$ no plano-$uv$ fazendo a mudança de variáveis indicada.
+        \begin{enumerate}
+            \item $\displaystyle\iint_R(y-x)d xd y$, onde a fronteira de $R$ é $\{y=2x,\,y=0,\,x=2\}$ e a mudança de variáveis é $x=u+v$, $y=2v$.
+            \item $\displaystyle\iint_R\left(\frac{x^2}{4}+\frac{y^2}{9}\right)d xd y$, onde a fronteira de $R$ é $\left\{\frac{x^2}{4}+\frac{y^2}{9}=1\right\}$ e a mudança de variáveis é $x=2u$, $y=3v$.
+        \end{enumerate}
+    \item Em cada caso, calcule a integral fazendo a mudança de variáveis indicada.
+        \begin{enumerate}
+            \item $\displaystyle\iint_R(x-y)^2\cos^2(x+y)d xd y$, onde a fronteira de $R$ é o quadrado de vértices $(0,1)$, $(1,2)$, $(2,1)$, $(1,0)$ e a mudança de variáveis é $u=x-y$, $v=x+y$.
+            \item $\displaystyle\iint_R\frac{2y+x}{y-2x}d xd y$, onde a fronteira de $R$ é o trapézio de vértices $(-1,0)$, $(-2,0)$, $(0,4)$, $(0,2)$ e a mudança de variáveis é $u=y-2x$, $v=2y+x$.
+        \end{enumerate}
+    \item Se $x=f(u,v,w)$, $y=g(u,v,w)$ e $z=h(u,v,w)$, defina o Jacobiano $\dfrac{\partial(x,y,z)}{\partial(u,v,w)}$.
+    \item $^*$ \textbf{(Mudança de Variáveis para o Caso Tridimensional)} De forma análoga ao caso de funções de 2 variáveis temos o seguinte Teorema de mudança de variáveis para uma função de 3 variáveis.
+    \end{enumerate}
+
+    \textbf{Teorema 1} \textit{Se $x=f(u,v,w)$, $y=g(u,v,w)$ e $z=h(u,v,w)$ é uma transformação de coordenadas de uma região $S$ em um sistema coordenado-uvw em uma região $R$ em um sistema coordenado-xyz e se o Jacobiano $\frac{\partial(x,y,z)}{\partial(u,v,w)}$ não muda de sinal em $S$, então}
+    \[\iiint_R F(x,y,z)d xd yd z=\iiint_S G(u,v,w)\left|\frac{\partial(x,y,z)}{\partial(u,v,w)}\right|d ud vd w,\]
+    \textit{onde $G(u,v,w)$ é a expressão obtida pela substituição de $x$, $y$, $z$ em $F(x,y,z)$.}
+
+    \medskip
+    \hspace{1.5em}\textit{Senóides elípticas} constituem boas aproximações da forma do fundo de muitos lagos. Suponha que a borda de um lago tenha a forma da elipse $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$, com $a>0$ e $b>0$. Se a profundidade máxima da água é $h_M$, então uma \textit{senóide elíptica} é dada por
+    \[f(x,y)=-h_M\cos\left(\frac{\pi}{2}\sqrt{\frac{x^2}{a^2}+\frac{y^2}{b^2}}\right),\]
+    onde $\frac{x^2}{a^2}+\frac{y^2}{b^2}\le1$. Encontre o volume $V$ e a profundidade média $h_{med}$ da água no lago. (Sugestão: veja Swokowski pag 551 - Exemplo 6).

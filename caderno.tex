@@ -20,7 +20,8 @@
   outer=52mm,          % Margem externa bem larga
   marginparwidth=42mm, % Largura útil da coluna de anotações
   marginparsep=5mm,    % Distância entre o texto e a margem
-  bindingoffset=5mm    % Compensação para encadernação
+  bindingoffset=5mm,    % Compensação para encadernação
+  headheight=25pt
 ]{geometry}
 \usepackage{microtype} % tipografia refinada
 \usepackage{setspace}  % permite onehalfspacing
@@ -36,7 +37,7 @@
 \usepackage{sidenotes}
 
 % Fonte elegante mas leve (troque se quiser outra família)
-% \usepackage{tgpagella}
+\usepackage{tgpagella}
 % \usepackage{newtxtext,newtxmath} % Padrão de publicações da AMS e Springer
 
 % ============================================================
@@ -49,6 +50,26 @@
 \allowdisplaybreaks    % permite quebrar alinhamentos longos
 
 % ============================================================
+% CORES E LINKS
+% ============================================================
+\usepackage{xcolor}
+\definecolor{theoremcolor}{RGB}{0,81,171}
+\definecolor{definitioncolor}{RGB}{0,81,171}
+\definecolor{examplecolor}{RGB}{245, 166, 35}
+\definecolor{remarkcolor}{RGB}{130, 30, 0}
+\definecolor{proofcolor}{RGB}{0,81,171}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=definitioncolor,
+    citecolor=definitioncolor,
+    urlcolor=definitioncolor,
+    breaklinks=true,
+    pdftitle={Notas de aula - Cálculo 2},
+    pdfauthor={Lucas Leão}
+}
+
+% ============================================================
 % FIGURAS, GRÁFICOS E TABELAS
 % ============================================================
 \usepackage{graphicx}
@@ -58,24 +79,44 @@
 \usepackage{multicol}
 \usepackage{float}
 \usepackage{tikz}
+% \usepackage[most]{tcolorbox}
+% \tcolorboxenvironment{example}{
+%   breakable,
+%   enhanced,
+%   colback=white,
+%   colframe=examplecolor,
+%   boxrule=0pt,
+%   leftrule=2.5pt,
+%   arc=0pt,
+%   outer arc=0pt,
+%   left=8pt, right=4pt, top=4pt, bottom=4pt,
+%   before skip=10pt, after skip=10pt
+% }
 \usetikzlibrary{calc, arrows.meta, positioning}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 
-% ============================================================
-% CORES E LINKS
-% ============================================================
-\usepackage{xcolor}
-\usepackage{hyperref}
-\hypersetup{
-    hidelinks,
-    colorlinks=true,
-    linkcolor=black,
-    urlcolor=blue,
-    breaklinks=true,
-    pdftitle={Notas de aula - Cálculo 2},
-    pdfauthor={Lucas Leão}
-}
+\usepackage[
+  font=small,
+  labelfont={bf, sf, color=definitioncolor},
+  textfont={it},
+  labelsep=period,
+  justification=centering
+]{caption}
+
+\usepackage{framed}
+
+% \usepackage[most]{tcolorbox}
+% \tcolorboxenvironment{example}{
+%   % breakable,
+%   enhanced,
+%   colback=white,
+%   colframe=examplecolor,
+%   boxrule=0.8pt,
+%   arc=3pt,
+%   left=8pt, right=8pt, top=6pt, bottom=6pt,
+%   % before skip=10pt, after skip=10pt
+% }
 
 % ============================================================
 % COMANDOS PERSONALIZADOS — NUMÉRICOS E CONJUNTOS
@@ -113,12 +154,6 @@
 % ============================================================
 % ESTILOS DE TEOREMA (Robusto + Profissional)
 % ============================================================
-\definecolor{theoremcolor}{RGB}{0, 80, 80}
-\definecolor{definitioncolor}{RGB}{0, 60, 130}
-\definecolor{examplecolor}{RGB}{150, 90, 20}
-\definecolor{remarkcolor}{RGB}{130, 30, 0}
-\definecolor{proofcolor}{RGB}{40, 80, 0}
-
 % Teorema
 \newtheoremstyle{color-theorem}
   {10pt}{10pt}{\itshape}{0pt}
@@ -131,23 +166,42 @@
 \newtheorem{corollary}{Corolário}[chapter]
 
 % Definição
-\newtheoremstyle{color-definition}
+\newtheoremstyle{color-theorem}
   {10pt}{10pt}{\normalfont}{0pt}
   {\color{definitioncolor}\bfseries}{}
   {\newline}{}
-\theoremstyle{color-definition}
+\theoremstyle{color-theorem}
 \newtheorem{definition}{Definição}[chapter]
+\newtheorem{exercise}{Exercício}[chapter]
+\newtheorem{claim}{Afirmação}[chapter]
+\newtheorem{notation}{Notação}[chapter]
 
 % Exemplos
 \newtheoremstyle{color-example}
-  {10pt}{10pt}{\normalfont}{0pt}
+  {0pt}{0pt}{\normalfont}{0pt}
   {\color{examplecolor}\bfseries}{}
   {\newline}{}
 \theoremstyle{color-example}
 \newtheorem{example}{Exemplo}[chapter]
-\newtheorem{exercise}{Exercício}[chapter]
-\newtheorem{claim}{Afirmação}[chapter]
-\newtheorem{notation}{Notação}[chapter]
+
+
+% Cria uma cópia interna do ambiente example do amsthm
+\let\oldexample\example
+\let\endoldexample\endexample
+
+% Define o estilo da borda usando o pacote framed + xcolor
+\renewenvironment{example}{%
+  \def\FrameCommand{%
+    \fboxsep=8pt % Espaço interno entre o texto e a borda
+    \fboxrule=0.8pt % Espessura da linha da borda
+    \fcolorbox{examplecolor}{white}% Borda na cor examplecolor e fundo branco
+  }%
+  \MakeFramed{\advance\hsize-\width \FrameRestore}%
+  \begin{oldexample}%
+}{%
+  \end{oldexample}%
+  \endMakeFramed%
+}
 
 % Observações
 \newtheoremstyle{color-remark}
@@ -172,6 +226,43 @@
 \makeatother
 
 % ============================================================
+% ESTILIZAÇÃO DE CAPÍTULOS E SEÇÕES (OPÇÃO 3)
+% ============================================================
+\definecolor{sectioncolor}{RGB}{0,81,171} % Usa o mesmo tom dos Teoremas
+\definecolor{chaptercolor}{RGB}{0,81,171}
+
+\titleformat{\chapter}
+  {\normalfont\LARGE\bfseries\color{chaptercolor}}
+  {{\color{chaptercolor}\rule[-4pt]{4pt}{30pt}\hspace{0.5em}\thechapter}}
+  {0.6em}
+  {}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{sectioncolor}}
+  {{\color{sectioncolor}\rule[-3pt]{3pt}{16pt}}\hspace{0.5em}\thesection}
+  {0.6em}
+  {}
+
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{definitioncolor}}
+  {{\color{definitioncolor}\rule[-2pt]{2pt}{13pt}}\hspace{0.5em}\thesubsection}
+  {0.6em}
+  {}
+
+\fancyhf{} % Limpa cabeçalhos e rodapés padrão
+\fancyhead[LE]{\small\sffamily\color{black!65}\thepage \qquad \leftmark}
+\fancyhead[RO]{\small\sffamily\color{black!65}\rightmark \qquad \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{black!25}\leaders\hrule height \headrulewidth\hfill}}
+
+% Estilo para páginas de início de capítulo (apenas número da página no rodapé)
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\small\sffamily\color{black!65}\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% ============================================================
 % INÍCIO DO DOCUMENTO
 % ============================================================
 \begin{document}
@@ -189,13 +280,15 @@
 
 \mainmatter
 
+\pagestyle{fancy}
+
 \input{variasvariaveis.tex}
 \input{topologia.tex}
 \input{continuidade.tex}
 \input{derivadas.tex}
 \input{integrais.tex}
 \input{vetoriais.tex}
-% \input{linha.tex}
+\input{linha.tex}
 
 \appendix
 

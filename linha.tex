@@ -1,9 +1,552 @@
 \chapter{Integrais de linha}
 
+As integrais de linha para funções de várias variáveis são integrais definidas ao longo de curvas em duas ou três dimensões.
+
+\begin{definition}
+    Uma curva plana \(C\) (ou seja, uma curva em \(\R^2\)) é \textit{suave} \index{Curva! Suave} se admite uma parametrização \[x = x(t),\; y = y(t),\; t\in[a\leq t\leq b]\] tal que \(x'\) e \(y'\) sejam contínuas e não simultâneamente nulas em \([a,b]\).
+        {\cv FIGURA}
+\end{definition}
+
+\begin{definition}
+    Uma curva \(C\) é \textit{parcialmente suave}\index{Curva! Suave por partes} se podemos dividir o intervalo \([a,b]\) em subintervalos fechados tais que \(C\) seja suave em cada subintervalo.
+        {\cv FIGURA}
+\end{definition}
+
+\begin{remark}
+    As definições acima são análogas para curvas no espaço (ou seja, em \(\R^3\)). Neste caso, apenas consideramos uma terceira função na parametrização, em geral \(z = z(t)\).
+\end{remark}
+
+Seja \(f(x,y)\) uma função de duas variáveis contínua em uma região \(D\) que contem uma curva suave com parametrização \(x = x(t)\), \(y = y(t)\), para \(t\in[a,b]\).
+
+Seja ainda \[a = t_0 < t_1 < t_2 < \dots < t_n = b\] uma partição \(P_n\) do intervalo \([a,b]\) e \(\|P_n\|\) a norma de \(P_n\) (ou seja, o comprimento do maior subintervalo \([t_{k-1},t_k]\)).
+
+Se \(P_k = (x_k,y_k) = (x(t_k),y(t_k))\) é o ponto correspondente a \(t_k\) em \(C\) então \(P_0, P_1, P_2,\dots, P_n\) dividem \(C\) em \(n\) partes \(\widehat{P_{k-1}P_k}\) como na figura abaixo
+    {\cv FIGURA}
+
+Sendo \(\Delta x_k = x_k - x_{k-1}\), \(\Delta y_k = y_k - y_{k-1}\) e \(\Delta s_k\) o comprimento de \(\widehat{P_{k-1} P_k}\) e tomando \(Q_k = (u_k,v_k)\) um ponto em \(\widehat{P_{k-1} P_k}\) obtido escolhendo um ponto \(w_k\in[t_{k-1},t_k]\), podemos considerar três somas
+    \begin{enumerate}
+        \item \(\sum_{k=1}^{n} f(u_k,v_k) \Delta s_k\).
+        \item \(\sum_{k=1}^{n} f(u_k,v_k) \Delta x_k\).
+        \item \(\sum_{k=1}^{n} f(u_k,v_k) \Delta y_k\).
+    \end{enumerate}
+
+Se os limites dessas somas existem quando \(\|P_n\|\to 0\), podemos definir integrais de linha de \(f\) ao longo de \(C\) como segue
+
+\begin{definition}
+    As \textit{integrais de linha}\index{Integral de linha} de \(f\) ao longo de uma curva \(C\) são definidas por:
+        \begin{enumerate}
+        \item \(\int_C f(x,y)\,ds = \lim_{\|P_n\|\to 0} \sum_{k=1}^{n} f(u_k,v_k) \Delta s_k\).
+        \item \(\int_C f(x,y)\,dx = \lim_{\|P_n\|\to 0}\sum_{k=1}^{n} f(u_k,v_k) \Delta x_k\).
+        \item \(\int_C f(x,y)\,dy = \lim_{\|P_n\|\to 0}\sum_{k=1}^{n} f(u_k,v_k) \Delta y_k\).
+    \end{enumerate}
+\end{definition}
+
+\begin{remark}
+    Se \(f\) é contínua em \(D\), então cada limite na definição acima é o mesmo para qualquer parametrização de \(C\) (desde que adotemos a mesma orientação).
+
+    Tomando \(x = x(t)\) e \(y = y(t)\) parametrizações de \(C\) e substituindo as diferenciais por \[dx = x'(t) dt,\; dy = y'(t) dt,\; ds = \sqrt{(dx)^2 + (dy)^2} = \sqrt{(x'(t))^2 + (y'(t))^2} dt\]
+    podemos calcular as integrais na definição acima da seguinte forma:
+\end{remark}
+
+\begin{theorem}\label{thm.IntegralDeLinhas}
+    Se \(C\) é uma curva suave, com parametrização \(x = x(t)\), \(y = y(t)\), \(t\in[a,b]\), e \(f(x,y)\) é contínua em \(D\), então
+        \begin{enumerate}
+            \item \(\int_CC f(x,y)\, ds = \int_a^b f(x(t),y(t)) \sqrt{(x'(t))^2 + (y'(t))}\, dt\)
+            \item \(\int_C f(x,y)\, dx = \int_a^b f(x(t),y(t)) x'(t)\, dt\)
+            \item \(\int_C f(x,y)\, dy = \int_a^b f(x(t),y(t))y'(t)\,dt\)
+        \end{enumerate}
+\end{theorem}
+
+\begin{remark}
+    Se \(C\) é um curva parcialmente suave, ou seja, \(C = \cup_{k=1}^\infty C_k\), com cada \(C_k\) suave, e o ponto terminal de \(C_k\) é o ponto inicial de \(C_{k+1}\), para \(k\in\{1,2,\dots,n-1\}\), então a integral de linha sobre \(C\) será a soma das integrais de linha sobre cada \(C_k\).
+        {\cv FIGURA}
+\end{remark}
+
+\begin{remark}
+    Valem propriedades análogas às de integrais definidas para integrais de linha, por exemplo
+        \begin{itemize}
+            \item a inversão da direção de integração, leva à mudança de sinal da integral;
+            \item a integral da soma é a soma das integrais.
+        \end{itemize}
+\end{remark}
+
+\begin{example}
+    Calcule \(\int_C x y^2 ds,\) no qual \(C\) é parametrizada por \[x = \cos t,\; y = \sin t,\; 0\leq t\leq \frac{\pi}{2}.\]
+
+    Temos que \(x^2 + y^2 = 1\), logo \(C\) é a parte da circunferência de centro na origem e raio \(1\), no primeiro quadrante. Além disso, note que
+        \begin{itemize}
+            \item se \(t= 0\), então \((x,y) = (1,0)\),
+            \item se \(t=1\), então \((x,y) = (0,1)\),
+        \end{itemize}
+    portanto temos a orientação no sentido anti-horário.
+        {\cv FIGURA}
+
+    Agora,temos que
+        \[x(t) = \cos t \Rightarrow x'(t) = -\sin t dt,\] \[y(t) = \sin t \Rightarrow y'(t) = \cos t dt,\]
+    logo
+        \begin{align*}
+            \int_C xy^2 ds
+                & = \int_0^{\frac{\pi}{2}} x(t) (y(t))^2 \sqrt{(x'(t))^2 + (y'(t))^2}\, dt \\
+                & = \int_0^{\frac{\pi}{2}} \cos(t) \sin^2(t) \sqrt{(-\sin t)^2 + (\cos t)^2}\, dt \\
+                & = \int_0^{\frac{\pi}{2}} \cos t \sin^2 t\, dt \\
+                & = \int_0^1 u^2 du \\
+                & = \frac{1}{3}.
+        \end{align*}
+\end{example}
+
+\begin{example}
+    Calcule \[ \int_C x y^2 dx \text{ e } \int_C x y^2 dy,\] com \(C\) sendo a parte da parábola \(y = x^2\) de \((0,0)\) a \((2,4)\).
+        {\cv FIGURA}
+
+    Note que as equações paramétricas de \(C\) são \[x = t,\; y = t^2,\; 0 \leq t \leq 2,\] logo
+        \[\int_C x y^2 dx = \int_0^2 t(t^2)^2\, dt = \int_0^2 t^5\, dt = \frac{32}{3}\] e \[\int_C x y^2 dy = \int_0^t t(t^2)^2 2t\, dt = \int_0^2 2t^6\, dt = \frac{256}{7}.\]
+
+    Poderíamos resolver a integral acima da seguinte forma.
+
+    Como \(y = x^2\), \(0\leq x \leq 2\), então \(dy = 2x dx\), assim
+    \[\int_C x y^2 dx = \int_0^2 x(x^2)^2\, dx = \frac{32}{5},\] e \[\int_C xy^2 dy = \int_0^2 x(x^2)^2 2x\, dx = \frac{256}{7}.\]
+\end{example}
+
+Em geral, se \(C\) é o gráfico de uma equação \(y = y(x)\) tal que \(a\leq x\leq b\), então as equações paramétricas de \(C\) são \[x = y,\; y = y(t),\; a\leq t\leq b\] e as integrais do Teorema \ref{thm.IntegralDeLinhas} podem ser calculadas da seguinte forma:
+    \begin{enumerate}
+        \item \(\int_C f(x,y)\, dx = \int_a^b f(t,y(t))\, dt = \int_a^b f(x,y(x))\, dx\).
+        \item \(\int_C f(x,y)\, dy = \int_a^b f(t,y(t))y'(t)\,dt = \int_a^b f(x,y(x))y'(x)\,dx.\)
+    \end{enumerate}
+
+\begin{example}
+    Se consideramos um fio de arame como uma curva \(C\) e a \textit{densidade de massa linear} (massa por unidade de comprimento) no ponto \((x,y)\) é dada por \(\delta(x,y)\), então podemos dizer que \[\delta(u_k,v_k) \sim \frac{\Delta m_k}{\Delta s_k},\] ou seja \(\Delta m_k \sim \delta(u_k,v_k) \Delta s_k\), com \(\Delta m_k\) é a massa da parte do arame entre \(P_{k-1}\) e \(P_k\).
+        {\cv FIGURA}
+    
+    Logo, \[\sum_k \Delta m_k ``='' \sum_k \delta(u_k,v_k) \Delta s_k\] é uma aproximação da massa total \(m\) do arame. Logo, para que a aproximação seja a melhor possível definimos \[m = \int_C \delta(x,y)\, ds\]
+\end{example}
+
+\begin{example}
+    Um arame tem a forma de uma semi-circunferência de raio \(a\). Se a densidade de massa linear em \(P = (x,y)\) é diretamente proporcional à sua distância da reta pelas extremidades, encontre a massa do arame.
+        {\cv FIGURA}
+
+    Temos que \(C: x^2 + y^2 = a^2\), com \(y\geq 0\) (ou \(y\leq 0\)). Portanto as equações paramétricas de \(C\) são \[x = a\cos t,\; y = a\sin t,\; 0\leq t\leq \pi.\]
+
+    Além disso, \(\delta(x,y) = ky\), logo
+        \begin{align*}
+            m = \int_C ky\, ds
+                & = \int_0^\pi k a \sin t \sqrt{(a\sin^2 t)^2 + (a\cos^2 t)^2}\, dt \\
+                & = \int_0^\pi k a^2 \sin t\, dt \\
+                & = 2ka^2.
+        \end{align*}
+\end{example}
+
+Em equações que envolvem trabalho, as integrais de linha costumam aparecer da seguinte forma \[\int_C M(x,y)\, dx + \int_C N(x,y)\, dy,\] ou, de forma abreviada \[\int_C M(x,y)\,dx + N(x,y)\,dy,\] com \(M\) e \(N\) funções contínuas em \(D\) e \(C\subset D\) uma curva.
+
+\begin{example}
+    Calcule \(\int_C xy\, dx + x^2\,dy\), com
+        \begin{enumerate}
+            \item \(C\) sendo os segmentos de retas que ligam \((2,1)\) a \((4,1)\) e \((4,1)\) a \((4,5)\).
+            \item \(C\) é o segmento de reta que liga \((2,1)\) a \((4,5)\).
+            \item \(C\) é parametrizada por \[x = 3t - 1,\; y = 3t^2 - 2t,\; 1 \leq t \leq \frac{5}{8}.\]
+        \end{enumerate}
+
+    No primeiro caso
+        {\cv FIGURA}
+    podemos escrever \(C = C_1 \cup C_2\), com \[C: x = y,\; y = 1,\; 2 \leq t \leq 4,\] \[C_2: x=4,\; y=t,\; 1 \leq t\leq 5.\] Logo \[\int_{C_1} xy\, dx + x^2\, dy = \int_2^4 t\, dt = 6\] e \[\int_{C_2} xy\,dx + x^2\, dy = \int_1^5 16\,dt = 64.\] Assim, \[\int_C xy\,dx + x^2\,dy = \int_{C_1} xy dx + x^2 dy + \int_{C_2} xy dx + x^2 dy = 70.\]
+
+    Já no segundo caso,
+        {\cv FIGURA}
+    \(C\) é o segmento de reta \(y = ax + b\) que passa por \((2,1)\) e \((4,5)\), portanto \(a= 2\) e \(b=-3\), ou seja \(y = 2x - 3\), com \(2\leq x\leq 4\), e 
+        \begin{align*}
+            \int_C xy\,dx + x^2\,dy
+                & = \int_2^4 x(2x-3)\,dx + x^2 \cdot 2\,dx \\
+                & = \int_2^4 (4x^2 -3x)\, dx = \frac{170}{3}.
+        \end{align*}
+
+    Por último, temos \[C: x = 3t - 1,\; y = 3t^2 - 2t,\; 1 \leq t \leq \frac{5}{3}\]
+        {\cv FIGURA}
+
+    Escrevendo \(t = \frac{x+1}{3}\) e \(y = \frac{x^2 - 1}{3}\), para \(x\in[2,4]\), obtemos
+        \[\int_C xy\, dx + x^2\, dy = \int_1^{\frac{5}{3}} (3t-1)(3t^2 - 2t) 3\,dt + (3t-1)^2(6t-2)\,dt = 58. \] Ou ainda
+            \begin{align*}
+                \int_C xy\,dx + x^2\,dy
+                    & = \int_2^4 x \left( \frac{x^2-1}{3} \right)\, dx + x^2\frac{2}{3}\, dx \\
+                    & = \int_2^4 \left( x^3 - \frac{x}{3} \right)\, dx = 58.
+            \end{align*}
+\end{example}
+
+\begin{remark}
+    No exemplo anterior, para 3 caminhos diferentes ligando os pontos \((2,1)\) a \((4,5)\) obtivemos 3 valores diferentes para a integral de linha dada. Ou seja, o valor da integral de linha \textit{depende} do caminho escolhido. Mais adiante veremos integrais de linha que têm o mesmo valor independente do caminho tomado, o que chamamos de \textit{independência do caminho}.
+\end{remark}
+
+\begin{remark}
+    Se \(C\) é uma curva suave em \(\R^3\) e é parametrizada por \[x = x(t),\; y = y(t),\; z = z(t),\; a\leq t\leq b\] e \(f(x,y,z)\) é uma função contínua numa região \(D\subset\R^3\) tal que \(C \subset D\), definimos as integrais de linha de \(f\) sobre \(C\) de forma análoga ao caso de duas variáveis. Neste caso
+        \begin{enumerate}
+            \item \(\int_C f(x,y,z)\,ds = \lim_{\|P_n\|\to 0} \sum_{k=1}^{n} f(u_k,v_k,w_k)\, \Delta s_k\)
+            \item \(\int_C f(x,y,z)\,dx = \lim_{\|P_n\|\to 0} \sum_{k=1}^{n} f(u_k,v_k,w_k)\, \Delta x_k\)
+            \item \(\int_C f(x,y,z)\,dy = \lim_{\|P_n\|\to 0} \sum_{k=1}^{n} f(u_k,v_k,w_k)\, \Delta y_k\)
+            \item \(\int_C f(x,y,z)\,dz = \lim_{\|P_n\|\to 0} \sum_{k=1}^{n} f(u_k,v_k,w_k)\, \Delta z_k\)
+        \end{enumerate}
+    {\cv FIGURA}
+\end{remark}
+
+Calculamos essas integrais também de forma análoga
+\begin{enumerate}
+    \item \(\int_C f(x,y)\,ds = \int_a^b f(x(t),y(t),z(t))\sqrt{(x'(t))^2 + (y'(t))^2 + (z'(t))^2}\, dt\).
+    \item \(\int_C f(x,y,z)\,dx = \int_a^b f(x(t),y(t),z(t))x'(t) dt\).
+    \item \(\int_C f(x,y,z)\,dy = \int_a^b f(x(t),y(t),z(t))y'(t) dt\).
+    \item \(\int_C f(x,y,z)\,dz = \int_a^b f(x(t),y(t),z(t))z'(t) dt\).
+\end{enumerate}
+
+Também é comum aparecer integrais de linha na forma \[\int_C M(x,y,z)\,dx + N(x,y,z)\,dy + P(x,y,z)\,dz,\] com \(M, N\) e \(P\) funções contínuas em uma região contendo \(C\).
+
+\begin{exercise}
+    Calcule \[\int_C yz\,dx + xz\,dy + xy\,dz\] com \(C\) sendo a curva dada por \(x = t\), \(y = t^2\) e \(z = t^3\), com \(t\in[0,2]\).
+\end{exercise}
+
+\begin{example}[Trabalho realizado por uma força ao longo de uma curva]
+    Suponha que a força que atua sobre o ponto \((x,y,z)\) seja dada pelo campo de forças \[\overrightarrow{F}(x,y,z) = M(x,y,z)\overrightarrow{i} + N(x,y,z)\overrightarrow{j} + P(x,y,z)\overrightarrow{k},\] com \(M, N\) e \(P\) funções contínuas.
+
+    A seguir vamos calcular o trabalho realizado quando o ponto de aplicação de \(\overrightarrow{F}(x,y,z)\) se move ao longo de uma curva suave \(C\) com parametrização \[x = x(t),\; y = y(t),\; z = z(t),\; t\in[a,b].\]
+    Como antes, temos
+        {\cv FIGURA}
+
+    Assim, é claro que se \(\|P_n\|\) é pequena, então \(P_k\) está próximo de \(P_{k+1}\), para todo \(k\) e o trabalho realizado por \(\overrightarrow{F}(x,y,z)\) de \(P_k\) a \(P_{k+1}\) pode ser aproximado pelo trabalho realizado pela força ``constante'' \(\overrightarrow{F}(x,y,z)\) ao longo de \(\widehat{P_k P_{k+1}}\), que por definição é dado por
+        \begin{align*}
+            \Delta W_k 
+            & = \overrightarrow{F}(x_k,y_k,z_k)\cdot\overrightarrow{P_k P_{k+1}} \\
+            & = \overrightarrow{F}(x_k,y_k,z_k)\cdot(\Delta x_k, \Delta y_k, \Delta z_k) \\
+            & = M(x_k,y_k,z_k)\Delta x_k + N(x_k,y_k,z_k)\Delta y_k + P(x_k,y_k,z_k)\Delta z_k.
+        \end{align*}
+
+    Portanto, \[\sum_{k=1}^{n} \Delta W_k \sim W,\] e, para que a aproximação seja a melhor possível, tomamos \(\|P_n\|\to 0\).
+
+    Assim definimos
+
+    \begin{definition}
+        O \textit{trabalho}\index{Trabalho} realizado por \(\overrightarrow{F}\) ao longo de \(C\) é dado por
+            \begin{equation}\label{eqn.Trabalho}
+                W = \lim_{\|P_n\|\to 0} \sum_{k=1}^{n} \Delta W_k = \int_C M(x,y,z)\,dx + N(x,y,z)\,dy + P(x,y,z)\,dz
+            \end{equation}
+    \end{definition}
+
+    Em geral, a forma vetorial da integral em \eqref{eqn.Trabalho} fazendo \[r(t) = x\overrightarrow{i} + y\overrightarrow{j} + z\overrightarrow{k},\] com \(x = x(t)\), \(y = y(t)\) e \(z = z(t)\), então \(\overrightarrow{r}(t)\) é o vetor posição do ponto \((x,y,z)\) em \(C\) e podemos considerar \[dr = dx\overrightarrow{i} + dy\overrightarrow{j} + dz\overrightarrow{k}\] como o vetor tangente a \(C\) em \((x,y,z)\).
+
+    Logo, podemos escrever \eqref{eqn.Trabalho} da seguinte forma \[W = \int_C \overrightarrow{F}\cdot d\overrightarrow{r}\]
+
+    Intuitivamente, o trabalho realizado por \(F\) ao longo de \(C\) é a integral de linha em relação à componente tangencial de \(F\) ao longo de \(C\).
+        {\cv FIGURA}
+
+    Assim, podemos reescrever a definição de trabalho como
+
+    \begin{definition}
+        O trabalho realizado por \(F\) ao longo de \(C\) é dado por \[W = \int_C \overrightarrow{F}\cdot d\overrightarrow{r},\] com \(\overrightarrow{r} = x\overrightarrow{i} + y\overrightarrow{j} + z\overrightarrow{k}\).
+    \end{definition}
+\end{example}
+
+\begin{example}
+    Se um campo quadrado inverso de forças é dado por \[\overrightarrow{F}(x,y,z) = \frac{k}{\|\overrightarrow{r}\|^3} \overrightarrow{r}.,\] no qual \(k\) é uma constante. Encontre o trabalho realizado por \(\overrightarrow{F}\) quando o ponto de aplicação se move ao longo do eixo-x de \((1,0,0)\) a \((2,0,0)\).
+
+    Seja \(C\) o segmento de \((1,0,0)\) à \((2,0,0)\). As equações paramétricas de \(C\) são \[x = t,\; y = 0,\; z = 0,\; 0 \leq t \leq 2.\] 
+
+    Além disso, \(\overrightarrow{F}(x,y,z) = \frac{k}{(x^2 + y^2 + z^2)^{\frac{3}{2}}}(x\overrightarrow{i} + y\overrightarrow{j} + z\overrightarrow{k})\), logo
+        \begin{align*}
+            W 
+                & = \int_C \overrightarrow{F}\cdot d\overrightarrow{r}  \\
+                & = \int_C \frac{k}{(x^2 + y^2 + z^2)^{\frac{3}{2}}}(x dx + y dy + z dz) \\
+                & = \int_1^2 \frac{k}{(t^2)^{\frac{3}{2}}}t\,dt = \frac{k}{2}.
+        \end{align*}
+\end{example}
+
+\begin{remark}
+    De forma análoga ao que fizemos acima, define-se trabalho para um campo de forças em \(\R^2\).
+\end{remark}
+
 \section{Independência de caminho}
+
+\begin{definition}
+    Um \textit{caminho}\index{Caminho} de \(A\) a \(B\) é uma curva (parcialmente) suave de \(A\) a \(B\).
+        {\cv FIGURA}
+\end{definition}
+
+\begin{definition}
+    Uma integral de linha é \textit{independente do caminho}\index{Independência de caminho} em uma região se, dados dois pontos \(A\) e \(B\) quaisquer, obtemos o mesmo valor para \(\int_C f\) para qualquer caminho \(C\) ligando \(A\) à \(B\).
+\end{definition}
+
+A seguir estabeleceremos condições para que uma integral de linha seja independente do caminho. Apresentaremos resultados para integrais de linha em duas dimensões. O caso de três dimensões é análogo.
+
+\textbf{Notação. } Se a integral de linha \[\int_C f(x,y)\,ds\] é independente do caminho, usamos a notação \[\int_C f(x,y)\,ds = \int_A^B f(x,y)\,ds,\] pois o valor da integral depende apenas dos extremos \(A\) e \(B\) da curva \(C\).
+
+\begin{remark}
+    A mesma notação vale para \[\int_C f(x,y)\,dx \text{ e } \int_C f(x,y)\,dy\]
+\end{remark}
+
+\begin{definition}
+    Dizemos que uma região (em \(\R^2\)) é \textit{conexa}\index{Região conexa} se dois pontos quaisquer dessa região podem ser ligados por uma curva (parcialmente) suave inteiramente contida na região.
+        {\cv FIGURA}
+\end{definition}
+
+\begin{theorem}\label{thm.CaracterizacaoIndependenciaCaminho}
+    Se \(\overrightarrow{F}(x,y) = M(x,y)\overrightarrow{i} + N(x,y)\overrightarrow{j}\) é contínua em uma região conexa aberta \(D\), então a integral de linha \[\int_C \overrightarrow{F}\,d\overrightarrow{r}\] é independente do caminho se, e somente se, \(\overrightarrow{F}\) é conservativo, ou seja, \(\overrightarrow{F}(x,y) = \nabla f(x,y)\), para alguma função escalar \(f\).
+\end{theorem}
+
+Da demonstração do Teorema \ref{thm.CaracterizacaoIndependenciaCaminho} conseguimos o seguinte método para calcular integrais de linha, que não dependem do caminho.
+
+\begin{theorem}
+    Seja \(\overrightarrow{F}(x,y) = M(x,y)\overrightarrow{i} + N(x,y)\overrightarrow{j}\) contínua numa região conexa \(D\) e seja \(C\) uma curva parcialemente suavev em \(D\) com extremidades \((x_1,y_1)\) e \((x_2,y_2)\). Se \(\overrightarrow{F}(x,y) = \nabla f(x,y)\), então \[\int_C M(x,y)\,dx + N(x,y)\,dy = \int_C \overrightarrow{F}\,d\overrightarrow{r} = f(x,y)\big|^{(x_2,y_2)}_{(x_1,y_1)}.\]
+\end{theorem}
+
+\begin{remark}
+    Se \(\int_C \overrightarrow{F}\,d\overrightarrow{r}\) é \textit{independente do caminho} e \(C\) é uma curva simples fechada, então \[\int_C \overrightarrow{F}\,d\overrightarrow{r} = 0.\]
+\end{remark}
+
+\begin{example}
+    Seja \(\overrightarrow{F}(x,y) = (2x + y^3)\overrightarrow{i} + (3xy^2 + 4)\overrightarrow{j}\).
+        \begin{itemize}
+            \item Mostre que \(\int_C \overrightarrow{F}\,d\overrightarrow{r}\) é independente do caminho.
+            \item Se \(\overrightarrow{F}\) é um campo de forças, encontre o trabalho realizado por \(\overrightarrow{F}\) ao longo de qualquer curva \(C\) de \((0,1)\) a \((2,3)\).
+        \end{itemize}
+
+    Primeiro note que \(\overrightarrow{F}(x,y)\) é contínua em \(\R^2\) e \(\R^2\) é uma região conexa e aberta.
+
+    Agora, pelo Teorema \ref{thm.CaracterizacaoIndependenciaCaminho}, sabemos que \(\int_C \overrightarrow{F}\,d\overrightarrow{r}\) é independente do caminho se, e somente se, \(\overrightarrow{F}\) é conservativo, ou seja, existe \(f\) tal que \(\overrightarrow{F}(x,y) = \left( \frac{\partial f}{\partial x}, \frac{\partial f}{\partial y} \right)\).
+
+    Vejamos que existe \(f\) nas condições acima. Note que, se \(f\) existe, então \[(2x + y^3, 3xy^2 + 4) = \left( \frac{\partial f}{\partial x}, \frac{\partial f}{\partial y} \right),\] logo
+        \begin{align*}
+            \frac{\partial f}{\partial x} & = 2x + y^3. \\
+            \frac{\partial f}{\partial y} & = 3xy^2 + 4.
+        \end{align*}
+
+    Integrando a primeira equação em \(x\) temos \[f(x,y) = x^2 + xy^3 + g(y),\] que quando derivamos em \(y\) temos \[\frac{\partial f}{\partial y}(x,y) = 3xy^2 + g'(y),\] da segunda equação concluímos que \[3x^2 + 4 = 3xy^2 + g'(y) \Rightarrow g'(y) = 4 \Rightarrow g(y) = 4y + C.\] Logo, \(f(x,y) = x^2 + xy^3 + 4y + C\), tomando \(C = 0\), temos que \[f(x,y) = x^2 + xy^3 + 4y\] é uma função potencial de \(\overrightarrow{F}\). Daí, pelo Teorema \ref{thm.CaracterizacaoIndependenciaCaminho}, \(\int_C \overrightarrow{F}\,d\overrightarrow{r}\) é independente do caminho.
+
+    Além disso, como \[W = \int_C \overrightarrow{F}\,d\overrightarrow{r},\] onde \(C\) é um caminho de \((0,1)\) a \((2,3)\). Como vimos a integral independe do caminho, portanto podemos fazer \[W = \int_{(0,1)}^{(2,3)} \overrightarrow{F}\,d\overrightarrow{r} = (f(x,y))\big|_{(0,1)}^{(2,3)} = (x^2 + xy^3 + 4y)\big|_{(0,1)}^{(2,3)} = 66.\]
+\end{example}
+
+\begin{exercise}
+    Mostre que se \(\overrightarrow{F}\) é um campo de forças conservativo em duas dimensões, então o trabalho realizado por \(\overrightarrow{F}\) ao longo de qualquer caminho \(C\) de \((x_1,y_1)\) a \((x_2,y_2)\) é igual à diferença de uma função potencial de \(\overrightarrow{F}\) entre \((x_1,y_1)\) e \((x_2,y_2)\).
+\end{exercise}
+
+\begin{remark}
+    Se \(\int_C M(x,y)\,dx + N(x,y)\,dy\) é independente do caminho, então, pelo Teorema \ref{thm.CaracterizacaoIndependenciaCaminho}, existe uma função \(f\) tal que \[\overrightarrow{F}(x,y) = \nabla f(x,y)\] isto é, \[M = \frac{\partial f}{\partial x} \text{ e } N = \frac{\partial f}{\partial y}\] logo \[\frac{\partial M}{\partial y} = \frac{\partial^2 f}{\partial x^2} \text{ e } \frac{\partial N}{\partial x} = \frac{\partial^2 f}{\partial x \partial y}.\] Logo, se as derivadas parciais de \(M\) e \(N\) são contínuas, então \(f\) tem derivadas parciais de 2ª ordem contínuas e, pelo Teorema de Schwarz, \(\frac{\partial^2 f}{\partial x \partial y} = \frac{\partial^2 f}{\partial y \partial x}\), isto é, \[\frac{\partial M}{\partial y} = \frac{\partial N}{\partial x}.\]
+
+    A recíproca, no entanto, é falsa, a menos que o domínio \(D\) de \(\overrightarrow{F}(x,y)\) tenha algumas restrições.
+\end{remark}
+
+\begin{definition}
+    Uma região \(D\) de \(\R^2\) é dita \textit{simplesmente conexa}\index{Região simplesmente conexa} se toda curva fechada simples \(C\) em \(D\) inclui somente pontos de \(D\), ou seja, não há buracos em \(D\).
+        {\cv FIGURA}
+\end{definition}
+
+\begin{theorem}
+    Se \(M(x,y)\) e \(N(x,y)\) têm derivadas parciais de 1ª ordem contínuas numa região simplesmente conexa \(D\), então a integral de linha \[\int_C M(x,y)\,dx + N(x,y)\,dy\] é independente do caminho em \(D\) se, e somente se, \[\frac{\partial M}{\partial y} = \frac{\partial N}{\partial x}\]
+\end{theorem}
+
+\begin{example}
+    A integral \(\int_C x^2 y\,dx + 3xy^2\,dy\) é independente do caminho?
+
+    Temos que \(D = \R^2\) é uma região simplesmente conexa. Além disso, tomando \[M(x,y) = x^2 y \text{ e } N(x,y) = 3xy^2\] temos \[\frac{\partial M}{\partial y} = x^2 \text{ e } \frac{\partial N}{\partial x} = 3y^2\] que são contínuas em \(D\).
+
+    No entanto, como \(\frac{\partial M}{\partial y} \neq \frac{\partial N}{\partial x}\), então a integral não é independente do caminho.
+\end{example}
+
+\begin{exercise}
+    Mostre que \(\int_C (e^{3y} - y^2\sin x)\,dx + (3xe^{3y}2y\cos x)\,dy\) é independente do caminho em uma região simplesmente conexa.
+\end{exercise}
 
 \section{Teorema de Green}
 
-\section{Teorema de Gauss}
+Seja \(C\) uma curva fechada, simples e parcialmente suave.
+    {\cv FIGURA}
 
-\section{Teorema de Stokes}
+Então, \(C\) é a fronteira de uma região \(\mathcal{R}\) do plano-xy.
+
+Lembre que a orientação positiva ao longo de \(C\) é tal que \(@\mathcal{R}\) esteja sempre à esquerda quando \(\gamma(t)\) descreve \(C\).
+
+A notação \[\oint M(x,y)\,dx + N(x,y)\,dy\] denota uma integral de linha ao longo de \(C\) uma vez na direção positiva.
+
+O próximo teorema define uma relação entre a integral de linha e uma integral dupla para uma região \(\mathcal{R}\) como descrita acima.
+
+\begin{theorem}[Green]\label{thm.Green}\index{Teorema! Green}
+        Sejam \(C\) uma curva fechada, simples e parcialmente suave e \(\mathcal{R}\) a região que consiste em \(C\) e seu interior. Se \(M\) e \(N\) são funções contínuas com derivadas parciais de 1ª ordem contínuas em uma região \(D\) contendo \(\mathcal{R}\), então \[\oint_C M\,dx + N\,dy = \int\int_{\mathcal{R}}\left( \frac{\partial N}{\partial x} - \frac{\partial M}{\partial y} \right)\,dA.\]
+\end{theorem}
+
+\begin{example}
+    Use o Teorema de Green para calcular \[\oint_C 5xy\,dx + x^3\,dy,\] no qual \(C\) é a curva fechada dada por \(y = x^2\) e \(y = 2x\) entre \((0,0)\) e \((2,4)\).
+        {\cv FIGURA}
+
+    Primeiro note que \(C\) é uma curva fechada, simples e parcialmente suave e \(M\) e \(N\) são contínuas com derivadas parciais contínuas em \(\R^2\) e \(\mathcal{R}\subset\R^2\).
+
+    Assim, pelo Teorema de Green,
+        \begin{align*}
+            \oint_C 5xy\,dx + x^3\,dy
+                & = \int\int_{\mathcal{R}} \left( \frac{\partial N}{\partial x} - \frac{\partial M}{\partial y} \right)\,dA \\
+                & = \int\int_{\mathcal{R}} \left( \frac{\partial}{\partial x}(x^3) - \frac{\partial }{\partial y}(5xy) \right)\,dA \\
+                & = \int\int_\mathcal{R} (3x^2 - 5x)\, dA \\
+                & = \int_0^2 \int_{x^2}^{2x} (3x^2 - 5x)\,dy\,dx \\
+                & = -\frac{28}{15}.
+        \end{align*}
+\end{example}
+
+\begin{exercise}
+    Calcule \(\oint_C (4 + e^{\sqrt{x}})\,dx + (\sin y + 3x^2)\,dy,\) no qual \(C\) é a fronteira da região \(\mathcal{R}\) limitada por \(a\leq x\leq b\), \(a\leq y\leq b\), \(x^2 + y^2 = a^2\) e \(x^2 + y^2 = b^2\), com \(a,b>0\).
+\end{exercise}
+
+\begin{remark}
+    Note que se, no Teorema de Green, \(M(x,y) = 0\) e \(N(x,y) = x\), então temos \[\int\int_\mathcal{R} \left( \frac{\partial x}{\partial x} - \frac{\partial 0}{\partial y} \right)\,dA = \oint_C 0\,dx + x\,dy,\] isto é
+        \begin{equation}\label{eqn.Area1}
+            A = \int\int_\mathcal{R} dA = \oint_C x\,dy.
+        \end{equation}
+
+    Da mesma forma, se \(M(x,y) = -y\) e \(N(x,y) = 0\), temos \[\int\int_\mathcal{R} \left( \frac{\partial 0}{\partial x} - \frac{\partial(-y)}{\partial y} \right)\,dA = \oint_C -y\,dx + 0\,dy,\] isto é
+        \begin{equation}\label{eqn.Area2}
+            A = \int\int_\mathcal{R} dA = -\oint y\,dx.
+        \end{equation}
+
+    Finalmente, das equações anteriores, também obtemos
+        \begin{equation}\label{eqn.Area3}
+            A = \frac{1}{2}\oint_C x\,dy - y\,dx.
+        \end{equation}
+
+    Embora \eqref{eqn.Area1} e \eqref{eqn.Area2} pareçam mais fáceis de aplicar, para certas curvas \eqref{eqn.Area3} conduz a uma integração mais simples.    
+\end{remark}
+
+\begin{example}
+    Calcule a área da elipse \(\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1\).
+        {\cv FIGURA}
+
+    As equações paramétricas de \(C\) são \[x = a\cos t,\; y = b\sin t,\; 0\leq t\leq 2\pi.\] Assim,
+        \begin{align*}
+            A
+                & = \frac{1}{2}\oint x\,dy - y\,dx \\
+                & = \frac{1}{2}\int_0^{2\pi} a\cos t(b\cos t)\,dt - b\sin t(-a\sin t)\,dt \\
+                & = \frac{1}{2}\int_0^{2\pi} ab(\cos^2 t + \sin^2 t)\,dt \\
+                & = ab\pi.
+        \end{align*}
+
+        \begin{exercise}
+            Calcule a área dessa elipse usando as fórmulas \eqref{eqn.Area1} e \eqref{eqn.Area2}.
+        \end{exercise}
+\end{example}
+
+\begin{remark}
+    Podemos estender o Teorema de Green a uma região \(\mathcal{R}\) com ``buracos'' desde que integremos sobre toda a fronteira mantendo sempre a região \(\mathcal{R}\) à esquerda de \(C\).
+        {\cv FIGURA}
+
+    De fato, temos \(C = C_1 \cup C_2 = C_1'\cup L_1 \cup C_2' \cup L_2\), daí, pelo Teorema de Green,
+        \[\oint_C = \int_{C_1'} + \cancel{\int_{L_1}} + \int_{C_2'} + \cancel{\int_{L_2}} = \int\int_\mathcal{R} \left( \frac{\partial N}{\partial x} - \frac{\partial M}{\partial y} \right)\,dA,\] portanto \[\int_{C_1} M\,dx + N\,dy + \int_{C_2} M\,dx + N\,dy = \int\int_\mathcal{R} \left( \frac{\partial N}{\partial x} - \frac{\partial M}{\partial y} \right)\,dA.\]
+\end{remark}
+
+\begin{exercise}
+    Sejam \(C_1\) e \(C_2\) duas curvas fechadas, simples e parcialmente suaves que não se interceptam, cada uma tendo a origem como um ponto interior. Se \[M(x,y) = \frac{-y}{x^2 + y^2} \text{ e } N(x,y) = \frac{x}{x^2 + y^2},\] então \[\oint_{C_1} M\,dx + N\,dy = \oint_{C_2} M\,dx + N\,dy.\]
+
+    \textbf{Sugestão: } Use a observação anterior, mas notando que no exercício temos:
+        {\cv FIGURA}
+\end{exercise}
+
+\begin{exercise}
+    Se \(\overrightarrow{F}(x,y) = \frac{1}{x^2 + y^2}(-y\overrightarrow{i} + x\overrightarrow{j})\), então \(\oint \overrightarrow{F}\,d\overrightarrow{r} = 2\pi\), para toda curva fechada, simples e parcialmente suave que tenha a origem em seu interior.
+
+    \textbf{Sugestão: } Use o exercício anterior considerando, por exemplo \(C_2 = C\), no qual \(C\) é uma curva qualquer fechada, simples e parcialmente suave contendo a origem e \(C_1\) é a circunferência de centro na origem de raio \(a\).
+        {\cv FIGURA}
+\end{exercise}
+
+\begin{remark}
+    Se \(\overrightarrow{F}\) é um campo vetorial em 2 dimensões podemos escrever \[\overrightarrow{F}(x,y) = M(x,y)\overrightarrow{i} + N(x,y)\overrightarrow{j} + 0\overrightarrow{k}\] e assim, \[\operatorname{rot}\overrightarrow{F} = \nabla \times \overrightarrow{F} = \left|\begin{matrix}
+        \overrightarrow{i} & \overrightarrow{j} & \overrightarrow{k} \\
+        \frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z} \\
+        M & N & 0
+    \end{matrix}\right| = 0\overrightarrow{i} + 0\overrightarrow{j} + \left( \frac{\partial N}{\partial x} - \frac{\partial M}{\partial y} \right)\overrightarrow{k}.\] Logo, pelo Teorema de Green, \[\oint_C \overrightarrow{F}\,d\overrightarrow{r} = \int\int_\mathcal{R} \operatorname{rot}\overrightarrow{F}\cdot\overrightarrow{k}\,dA.\]
+\end{remark}
+
+\section{Exercícios}
+
+\begin{enumerate}
+    \item Calcule as integrais de linha $\displaystyle\int_Cf(x,y)d s$, $\displaystyle\int_Cf(x,y)d x$ e $\displaystyle\int_Cf(x,y)d y$ para cada função e a respectiva curva $C$ parametrizada dadas abaixo.
+        \begin{enumerate}
+            \item $f(x,y)=x^3+y$; \quad $C: x=3t,\ y=t^3,\ 0\le t\le1$
+            \item $f(x,y)=xy^{2/5}$; \quad $C: x=\frac12t,\ y=t^{5/2},\ 0\le t\le1$
+        \end{enumerate}
+    \item Calcule cada integral de linha abaixo ao longo da curva $C$ parametrizada dada.
+        \begin{enumerate}
+            \item $\displaystyle\int_C6x^2yd x+xyd y$; $C: y=x^3+1$ de $(-1,0)$ a $(1,2)$
+            \item $\displaystyle\int_Cyd x+(x+y)d y$; $C: y=x^2+2x$ de $(0,0)$ a $(2,8)$
+            \item $\displaystyle\int_Cxyd x+x^2y^3d y$; $C: y=x^3$ de $(0,0)$ a $(1,1)$
+        \end{enumerate}
+    \item Calcule $\displaystyle\int_Cxyd x+(x+y)d y$ ao longo de cada curva $C$ abaixo ligando o ponto $(0,0)$ ao ponto $(1,3)$.
+        \begin{enumerate}
+            \item $C$ consiste em segmentos de reta de $(0,0)$ à $(1,0)$ e de $(1,0)$ à $(1,3)$.
+            \item $C$ consiste em segmentos de reta de $(0,0)$ à $(0,3)$ e de $(0,3)$ à $(1,3)$.
+            \item $C$ é o segmento de reta de $(0,0)$ à $(1,3)$.
+            \item $C$ é a parábola $y=3x^2$ de $(0,0)$ à $(1,3)$.
+        \end{enumerate}
+    \item Calcule $\displaystyle\int_Cxzd x+(y+z)d y+xd z$ ao longo da curva $C$ dada por $x=e^t$, $y=e^{-t}$, $z=e^{2t}$, $0\le t\le1$.
+    \item Calcule $\displaystyle\int_C(x-y)d x+(y-z)d y+xd z$ ao longo de cada curva $C$ abaixo ligando o ponto $(1,-2,3)$ ao ponto $(-4,5,2)$.
+        \begin{enumerate}
+            \item $C$ consiste em três segmentos de reta, o primeiro paralelo ao eixo-$x$, o segundo paralelo ao eixo-$y$ e o terceiro paralelo ao eixo-$z$.
+            \item $C$ consiste em três segmentos de reta, o primeiro paralelo ao eixo-$z$, o segundo paralelo ao eixo-$x$ e o terceiro paralelo ao eixo-$y$.
+            \item $C$ é um segmento retilíneo.
+        \end{enumerate}
+    \item A força que atua em um ponto $(x,y)$ de um plano coordenado é $\vec{F}(x,y)=\dfrac{4}{\|\vec{r}\|^3}\vec{r}$, onde $\vec{r}$ é o vetor posição do ponto $(x,y)$. Encontre o trabalho realizado por $\vec{F}$ ao longo da metade superior da circunferência $x^2+y^2=a^2$ de $(-a,0)$ à $(a,0)$.
+    \item A força que atua em um ponto $(x,y)$ de um plano coordenado é $\vec{F}(x,y)=-y\vec{i}+x\vec{j}$. Encontre o trabalho realizado por $\vec{F}$ ao longo da parábola $y=x^2$ de $(0,0)$ à $(3,9)$ e em seguida de $(3,9)$ à $(0,0)$.
+    \item A força que atua em um ponto $(x,y,z)$ em três dimensões é dada por $\vec{F}(x,y,z)=y\vec{i}+z\vec{j}+x\vec{k}$. Encontre o trabalho realizado por $\vec{F}$ ao longo da curva dada por $x=t$, $y=t^2$, $z=t^3$ de $(0,0,0)$ a $(2,4,8)$.
+    \item $^*$ Seja $\vec{F}(x,y)=M(x,y)\vec{i}+N(x,y)\vec{j}$ contínua em uma região conexa aberta $D$. Mostre que a integral de linha $\int_C\vec{F}d\vec{r}$ é independente do caminho se, e somente se, $\vec{F}$ é conservativo.
+    \item Mostre que se $\vec{F}$ é um campo de forças conservativo, então o trabalho realizado por $\vec{F}$ ao longo de qualquer caminho de $(x_1,y_1)$ à $(x_2,y_2)$ é igual à diferença de uma função potencial entre $(x_1,y_1)$ à $(x_2,y_2)$.
+    \item Seja $\vec{F}(x,y,z)=(y^2\cos x)\vec{i}+(2y\sin x+e^{2z})\vec{j}+(2ye^{2z})\vec{k}$.
+        \begin{enumerate}
+            \item Mostre que $\int_C\vec{F}d\vec{r}$ é independente do caminho.
+            \item Se $\vec{F}$ é um campo de forças , encontre o trabalho realizado por $\vec{F}$ ao longo de qualquer curva de $(0,1,1/2)$ à $(\pi/2,3,2)$.
+        \end{enumerate}
+    \item Seja $\vec{F}$ um campo gravitacional de uma partícula de massa $m_0$ situada na origem de um sistema coordenado $xyz$. Encontre o trabalho realizado por $\vec{F}$ quando uma partícula de massa $m$ se move de $(2,3,4)$ à $(1,0,0)$.
+    \item Em cada item abaixo, mostre que a integral de linha $\int_C\vec{F}d\vec{r}$ é independente do caminho, determinando uma função potencial para $\vec{F}$.
+        \begin{enumerate}
+            \item $\vec{F}(x,y)=(3x^2y+2)\vec{i}+(x^3+4y^3)\vec{j}$
+            \item $\vec{F}(x,y)=(2xe^{2y}+4y^3)\vec{i}+(2x^2e^{2y}+12xy^2)\vec{j}$
+            \item $\vec{F}(x,y)=(-2y^3\sin x)\vec{i}+(6y^2\cos x+5)\vec{j}$
+            \item $\vec{F}(x,y,z)=(8xz)\vec{i}+(1-6yz^3)\vec{j}+(4x^2-9y^2z^2)\vec{k}$
+        \end{enumerate}
+    \item Em cada item abaixo, mostre que a integral de linha é independente do caminho e encontre seu valor.
+        \begin{enumerate}
+            \item $\displaystyle\int_{(-1,2)}^{(3,1)}(y^2+2xy)d x+(x^2+2xy)d y$
+            \item $\displaystyle\int_{(1,0,2)}^{(-2,1,3)}(6xy^3+2z^2)d x+9x^2y^2d y+(4xz+1)d z$
+        \end{enumerate}
+    \item Lembre o seguinte
+    ``\textbf{Teorema.} \textit{Se $M(x,y)$ e $N(x,y)$ têm derivadas parciais de primeira ordem contínuas numa região simplesmente conexa $D$, então $\int_CM(x,y)d x+N(x,y)d y$ é independente do caminho se, e somente se, $\frac{\partial M}{\partial y}=\frac{\partial N}{\partial x}$.}''
+    Use este Teorema em cada item abaixo, para mostrar que a integral de linha $\int_C\vec{F}d\vec{r}$ é independente do caminho.
+        \begin{enumerate}
+        \item $\vec{F}(x,y)=(6x^2y-2xy^2)\vec{i}+(2x^2y+5)\vec{j}$
+        \item $\vec{F}(x,y)=e^x\vec{i}+(3-e^{x\sin y})\vec{j}$
+        \end{enumerate}
+    \item Se $\int_CM(x,y,z)d x+N(x,y,z)d y+P(x,y,z)d z$ é independente do caminho e $M(x,y,z)$, $N(x,y,z)$ e $P(x,y,z)$ têm derivadas parciais de primeira ordem contínuas, prove que
+    \[\frac{\partial M}{\partial y}=\frac{\partial N}{\partial x},\ \frac{\partial M}{\partial z}=\frac{\partial P}{\partial x},\ \frac{\partial N}{\partial z}=\frac{\partial P}{\partial y}.\]
+    \item Use o Exercício 16 em cada item abaixo, para mostrar que a integral de linha não é independente do caminho.
+        \begin{enumerate}
+            \item $\displaystyle\int_C5yd x+5xd y+yz^2d z$
+            \item $\displaystyle\int_C2xyd x+(x^2+z^2)d y+yzd z$
+        \end{enumerate}
+    \item Use o Teorema de Green para calcular as integrais de linha abaixo.
+        \begin{enumerate}
+            \item $\displaystyle\oint_C2xyd x+(x^2+y^2)d y$, onde $C$ é a elípse $4x^2+9y^2=36$.
+            \item $\displaystyle\oint_C(x^2+y^2)d x+xy^2d y$, onde $C$ é a curva fechada definida por $y=x^2$, $y=-x$, $0\le x\le1$.
+            \item $\displaystyle\oint_C(x+y^2)d x+(1+x^2)d y$, onde $C$ é a curva fechada definida por $y=x^3$, $y=x^2$, $0\le x\le1$.
+            \item $\displaystyle\oint_Cx^2y^2d x+(x^2-y^2)d y$ onde $C$ é o quadrado de vértices $(0,0)$, $(1,0)$, $(1,1)$ e $(0,1)$.
+            \item $\displaystyle\oint_Cxyd x+(x+y)d y$, onde $C$ é a circunferência $x^2+y^2=1$.
+            \item $\displaystyle\oint_Cy^2d x+x^2d y$, onde $C$ é a fronteira da região limitada por $y=\sqrt{4-x^2}$ e o eixo-$x$.
+            \item $\displaystyle\oint_Cxyd x+\sin yd y$, onde $C$ é o triângulo de vértices $(1,1)$, $(2,2)$, $(3,0)$.
+            \item $\displaystyle\oint_C(x^2+y^2)d x+2xyd y$, onde $C$ é a fronteira da região ltda por $y=\sqrt{x}$, $y=0$ e $x=4$.
+            \item $\displaystyle\oint_C(x+y)d x+(y+x^2)d y$, onde $C$ é a fronteira da região entre $x^2+y^2=1$ e $x^2+y^2=4$.
+        \end{enumerate}
+    \item Sejam $C_1$ e $C_2$ duas curvas fechadas simples parcialmente suaves que não se interseptam e cada uma tendo a origem como um ponto interior. Se $M(x,y)=\dfrac{-y}{x^2+y^2}$ e $N(x,y)=\dfrac{x}{x^2+y^2}$, prove que
+    \[\oint_{C_1}M(x,y)d x+N(x,y)d y=\oint_{C_2}M(x,y)d x+N(x,y)d y.\]
+    \textbf{Observação:} na fórmula acima está sendo considerada a orientação positiva em $C_2$ com relação à região interior de $C_2$.
+    \item Seja $\vec{F}(x,y)=\dfrac{1}{x^2+y^2}(-y\vec{i}+x\vec{j})$. Prove que $\int_C\vec{F}d\vec{r}=2\pi$ para toda curva simples fechada parcialmente suave que tenha a origem em seu interior. 
+    
+    \textbf{Sugestão:} use o Exercício 19.
+    \item Sabe-se que se uma região $R$ do plano-$xy$ é limitada por uma curva fechada simples parcialmente suave, então a área $A$ de $R$ é
+    \[A=\oint_Cxd y=-\oint_Cyd x=\frac12\int_Cxd y-yd x.\]
+    Em cada item abaixo, use este resultado para encontrar a área da região limitada pelos gráficos das equações dadas.
+        \begin{enumerate}
+            \item $y=4x^2$ e $y=16x$
+            \item $y=x^3$ e $y^2=x$
+        \end{enumerate}
+    \item Se $\vec{F}(x,y)$ é um campo vetorial e $\int_C\vec{F}d\vec{r}$ é independente do caminho em uma região $D$, use o Teorema de Green para provar que $\int_C\vec{F}d\vec{r}=0$ para toda curva fechada simples parcialmente suave $C$.
+    \item Se $f$ e $g$ são funções de uma variável real a valores reais diferenciáveis, prove que $\oint_Cf(x)d x+g(y)d y$, para toda curva fechada simples parcialmente suave $C$.
+    \item $^*$ Seja $\vec{F}(x,y)$ com derivadas parciais de primeira ordem contínuas em uma região simplesmente conexa $\mathcal{R}$. Se $\operatorname{rot}\vec{F}=\vec{0}$ em $\mathcal{R}$, prove que $\oint_C\operatorname{rot}\vec{F}\,d\vec{r}=0$ para toda curva fechada simples parcialmente suave $C$ em $\mathcal{R}$.
+\end{enumerate}
+% \section{Teorema de Gauss}
+
+% \section{Teorema de Stokes}
